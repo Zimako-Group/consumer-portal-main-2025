@@ -472,7 +472,7 @@ function AdminDashboard({ onLogout, userEmail, userName, department }: AdminDash
       
       <div className="lg:ml-64">
         <div className="bg-white dark:bg-gray-800 shadow">
-          <div className="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8">
+          <div className="w-full mx-auto py-3 px-4 sm:px-6 lg:px-10 2xl:px-16">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
                 <StatusIndicator isOnline={isOnline} />
@@ -506,7 +506,7 @@ function AdminDashboard({ onLogout, userEmail, userName, department }: AdminDash
           </div>
         </div>
 
-        <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <main className="w-full mx-auto py-6 px-4 sm:px-6 lg:px-10 2xl:px-16">
           {renderCurrentView()}
         </main>
       </div>

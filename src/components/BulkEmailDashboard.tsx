@@ -756,7 +756,7 @@ The STCT Group Team`;
 
   return (
     <div className={`min-h-screen ${isDarkMode ? 'bg-dark-bg' : 'bg-gray-50'}`}>
-      <div className="max-w-7xl mx-auto p-6">
+      <div className="w-full mx-auto p-6">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-4">

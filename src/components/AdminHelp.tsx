@@ -196,7 +196,7 @@ const AdminHelp: React.FC<AdminHelpProps> = ({ onNavigateToChangelog }) => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
-      <div className="max-w-7xl mx-auto p-6 space-y-8">
+      <div className="w-full mx-auto p-6 space-y-8">
         {/* Hero Section */}
         <div className="relative">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-purple-500 via-pink-500 to-orange-500 opacity-10 blur-3xl"></div>

@@ -120,7 +120,7 @@ export default function DashboardHelp({ onNavigateToChangelog }: DashboardHelpPr
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="w-full mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16 py-8">
       <div className="text-center mb-12">
         <HelpCircle className="w-16 h-16 text-theme mx-auto mb-4" />
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">

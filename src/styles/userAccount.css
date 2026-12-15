@@ -40,12 +40,12 @@
   background: linear-gradient(140deg, #fff3db, #d9c8f2 80%);
   box-shadow: 0 7px 25px #070a2b55, inset 0 1px 6px #fffb;
   color: #33314d;
-  font-size: clamp(24px, 3vw, 40px);
+  font-size: clamp(21.5px, 2.7vw, 36px);
   font-weight: 630;
   letter-spacing: -.055em;
 }
 .account-profile h2 {
-  font-size: clamp(27px, 3.6vw, 52px);
+  font-size: clamp(24.5px, 3.24vw, 47px);
   font-weight: 640;
   letter-spacing: -.055em;
   line-height: 1.1;
@@ -57,7 +57,7 @@
   gap: 8px;
   margin-top: 11px;
   color: #eee8f8;
-  font-size: 14px;
+  font-size: 12.5px;
   overflow-wrap: anywhere;
 }
 .account-status {
@@ -71,7 +71,7 @@
   border-radius: 100px;
   background: #1615277a;
   color: #fff4e4;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 550;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -107,7 +107,7 @@
   min-height: 50px;
   padding-block: 5px;
   border-bottom: 1px solid var(--line);
-  font-size: 14px;
+  font-size: 12.5px;
 }
 .account-details dt, .account-details dd {
   display: flex;
@@ -140,7 +140,7 @@
   min-height: 39px;
   border-radius: 40px;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 600;
 }
 .account-link:hover { text-decoration: underline; }
@@ -169,7 +169,7 @@
 }
 .account-payment-amount {
   padding-top: 12px;
-  font-size: clamp(27px, 3.25vw, 46px);
+  font-size: clamp(24.5px, 2.93vw, 41.5px);
   font-weight: 630;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.055em;
@@ -177,8 +177,8 @@
   overflow-wrap: anywhere;
   max-width: 100%;
 }
-.account-payment-unavailable { font-size: 25px; }
-.account-payment p { color: var(--muted); font-size: 14px; margin: 8px 0 auto; }
+.account-payment-unavailable { font-size: 22.5px; }
+.account-payment p { color: var(--muted); font-size: 12.5px; margin: 8px 0 auto; }
 .account-payment-link {
   padding-inline: 14px;
   margin-top: 20px;
@@ -210,6 +210,6 @@
 }
 @media (max-width: 370px) {
   .account-profile { padding: 18px; }
-  .account-details > div { font-size: 13px; grid-template-columns: minmax(124px, 1fr) minmax(0, 1fr); }
+  .account-details > div { font-size: 11.5px; grid-template-columns: minmax(124px, 1fr) minmax(0, 1fr); }
   .account-details dt, .account-details dd { gap: 6px; }
 }

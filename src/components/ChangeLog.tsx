@@ -100,7 +100,7 @@ const ChangeLog: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="w-full mx-auto">
       <div className="mb-8 text-center">
         <h1 className={`text-3xl font-bold ${isDarkMode ? 'text-dark-text-primary' : 'text-gray-900'}`}>
           Changelog

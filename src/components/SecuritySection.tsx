@@ -28,7 +28,7 @@ export default function SecuritySection() {
       <div className="absolute -top-24 -right-24 w-96 h-96 bg-brand-100 rounded-full mix-blend-multiply filter blur-xl opacity-70" />
       <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-brand-50 rounded-full mix-blend-multiply filter blur-xl opacity-70" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative w-full mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16">
         <div className="lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
           {/* Content Side */}
           <div className="relative">

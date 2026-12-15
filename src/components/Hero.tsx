@@ -130,7 +130,7 @@ export default function Hero({ onLoginSuccess, onNewUserSignup }: HeroProps) {
       </div>
 
       {/* Content */}
-      <div className="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-12 pb-24">
+      <div className="relative z-20 w-full w-full mx-auto px-6 lg:px-10 2xl:px-16 pt-12 pb-24">
         <div className="max-w-xl">
           <div className="flex items-center gap-4 text-brand-300 font-semibold text-sm tracking-[0.2em] uppercase mb-5">
             <span className="w-12 h-0.5 bg-brand-gold" /> STCT Group

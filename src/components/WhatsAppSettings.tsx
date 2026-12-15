@@ -117,7 +117,7 @@ const WhatsAppSettings: React.FC = () => {
   }
 
   return (
-    <div className={`max-w-4xl mx-auto ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
+    <div className={`w-full mx-auto ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
       <div className="mb-6">
         <h2 className="text-xl font-semibold mb-2">WhatsApp Business API Settings</h2>
         <p className="text-sm text-gray-500 dark:text-gray-400">
