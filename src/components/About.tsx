@@ -48,7 +48,7 @@ const teamMembers = [
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50">
+    <div id="about" className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50">
       {/* Hero Section */}
       <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0">
@@ -129,7 +129,7 @@ export default function About() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20 bg-orange-500">
+      <section className="py-20 bg-brand-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
@@ -142,7 +142,7 @@ export default function About() {
                 className="text-center"
               >
                 <div className="text-4xl font-bold text-white mb-2">{stat.value}</div>
-                <div className="text-sm text-orange-100">{stat.label}</div>
+                <div className="text-sm text-brand-100">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -175,8 +175,8 @@ export default function About() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-shadow"
               >
-                <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-6">
-                  <value.icon className="w-6 h-6 text-orange-600" />
+                <div className="w-12 h-12 bg-brand-100 rounded-lg flex items-center justify-center mb-6">
+                  <value.icon className="w-6 h-6 text-brand-600" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">{value.title}</h3>
                 <p className="text-gray-600">{value.description}</p>

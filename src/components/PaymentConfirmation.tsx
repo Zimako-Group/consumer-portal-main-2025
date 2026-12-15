@@ -1,3 +1,4 @@
+import BrandLogo from './BrandLogo';
 import React, { useState } from 'react';
 import { useSearchParams, useNavigate, useParams } from 'react-router-dom';
 import yebopayLogo from '../assets/bank-logos/yebopay-logo.png';
@@ -74,7 +75,8 @@ const PaymentConfirmation: React.FC = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 py-12 px-4 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="text-center mb-8">
-        <div className="inline-block mb-4">
+        <div className="flex items-center justify-center gap-5 mb-4">
+          <BrandLogo className="h-20" />
           <img 
             src={yebopayLogo}
             alt="YeboPay Logo"
@@ -88,21 +90,21 @@ const PaymentConfirmation: React.FC = () => {
       <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
         <div className="flex flex-col md:flex-row">
           {/* Left Side - Customer Details */}
-          <div className="flex-1 p-8 bg-gradient-to-br from-orange-500 to-orange-600 text-white text-center">
-            <h3 className="text-xl font-semibold mb-6 text-orange-100">Customer Details</h3>
+          <div className="flex-1 p-8 bg-gradient-to-br from-brand-500 to-brand-600 text-white text-center">
+            <h3 className="text-xl font-semibold mb-6 text-brand-100">Customer Details</h3>
             <div className="space-y-6">
               <div>
-                <label className="block text-sm text-orange-200">Account Number</label>
+                <label className="block text-sm text-brand-200">Account Number</label>
                 <div className="mt-1 text-lg font-semibold">{accountNo}</div>
               </div>
               
               <div>
-                <label className="block text-sm text-orange-200">Account Holder</label>
+                <label className="block text-sm text-brand-200">Account Holder</label>
                 <div className="mt-1 text-lg font-semibold">{customerName}</div>
               </div>
               
               <div>
-                <label className="block text-sm text-orange-200">Outstanding Amount</label>
+                <label className="block text-sm text-brand-200">Outstanding Amount</label>
                 <div className="mt-1 text-3xl font-bold">R {amount}</div>
               </div>
             </div>

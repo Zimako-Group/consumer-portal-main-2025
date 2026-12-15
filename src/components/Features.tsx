@@ -14,7 +14,7 @@ interface Benefit {
 
 const benefits: Benefit[] = [
   {
-    icon: <CreditCard className="w-8 h-8 text-orange-600" />,
+    icon: <CreditCard className="w-8 h-8 text-brand-600" />,
     title: 'Instant Online Payments',
     description: 'Using our secure payment platform, YeboPay, you can make quick and hassle-free payments directly through the Consumer Portal.',
     primary: true,
@@ -22,22 +22,22 @@ const benefits: Benefit[] = [
     fallbackImage: 'https://images.unsplash.com/photo-1580048915913-4f8f5cb481c4?auto=format&fit=crop&q=80'
   },
   {
-    icon: <Clock className="w-8 h-8 text-orange-600" />,
+    icon: <Clock className="w-8 h-8 text-brand-600" />,
     title: '24/7 Access',
     description: 'Access your account information, statements, and services anytime, anywhere - day or night.',
   },
   {
-    icon: <FileText className="w-8 h-8 text-orange-600" />,
+    icon: <FileText className="w-8 h-8 text-brand-600" />,
     title: 'Digital Statements',
     description: 'View and download your statements instantly, reducing paper waste and saving time.',
   },
   {
-    icon: <MessageSquare className="w-8 h-8 text-orange-600" />,
+    icon: <MessageSquare className="w-8 h-8 text-brand-600" />,
     title: 'Direct Communication',
     description: 'Submit queries and receive responses directly from dedicated municipal agents.',
   },
   {
-    icon: <Activity className="w-8 h-8 text-orange-600" />,
+    icon: <Activity className="w-8 h-8 text-brand-600" />,
     title: 'Usage Monitoring',
     description: 'Track your consumption patterns and manage your utility usage more effectively.',
   }
@@ -81,11 +81,11 @@ export default function Features({ onLoginSuccess }: FeaturesProps) {
   };
 
   return (
-    <section id="features" className="relative py-12 overflow-hidden bg-gradient-to-b from-white via-orange-50/30 to-white">
+    <section id="features" className="relative py-12 overflow-hidden bg-gradient-to-b from-white via-brand-50/30 to-white">
       {/* Decorative Background Elements */}
       <div className="absolute inset-0 bg-grid-pattern opacity-[0.03]" />
-      <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-orange-100 rounded-full filter blur-[100px] opacity-20 transform translate-x-1/3 -translate-y-1/3" />
-      <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-orange-200 rounded-full filter blur-[100px] opacity-20 transform -translate-x-1/3 translate-y-1/3" />
+      <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-brand-100 rounded-full filter blur-[100px] opacity-20 transform translate-x-1/3 -translate-y-1/3" />
+      <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-brand-200 rounded-full filter blur-[100px] opacity-20 transform -translate-x-1/3 translate-y-1/3" />
       
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -116,7 +116,7 @@ export default function Features({ onLoginSuccess }: FeaturesProps) {
           viewport={{ once: true, margin: "-100px" }}
           className="mb-16"
         >
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-orange-600 to-orange-500 shadow-2xl">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 to-brand-500 shadow-2xl">
             <div className="absolute inset-0 bg-grid-pattern opacity-10" />
             <div className="relative flex flex-col lg:flex-row items-center">
               {/* Content Side */}
@@ -145,7 +145,7 @@ export default function Features({ onLoginSuccess }: FeaturesProps) {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setIsAuthModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-8 py-3 bg-white text-orange-600 rounded-full font-semibold hover:bg-orange-50 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-orange-600 group shadow-lg"
+                  className="inline-flex items-center gap-2 px-8 py-3 bg-white text-brand-600 rounded-full font-semibold hover:bg-brand-50 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-600 group shadow-lg"
                 >
                   Make Payment
                   <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" />
@@ -182,11 +182,11 @@ export default function Features({ onLoginSuccess }: FeaturesProps) {
               }}
               className="group relative overflow-hidden rounded-2xl bg-white p-8 shadow-lg hover:shadow-xl transition-all duration-300"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-orange-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-br from-brand-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="relative flex items-start gap-6">
                 <div className="flex-shrink-0">
                   <motion.div 
-                    className="p-3.5 bg-orange-100 rounded-xl group-hover:bg-orange-200 transition-colors"
+                    className="p-3.5 bg-brand-100 rounded-xl group-hover:bg-brand-200 transition-colors"
                     whileHover={{ scale: 1.1, rotate: 5 }}
                     whileTap={{ scale: 0.95 }}
                   >
@@ -194,7 +194,7 @@ export default function Features({ onLoginSuccess }: FeaturesProps) {
                   </motion.div>
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold mb-3 text-gray-900 group-hover:text-orange-600 transition-colors">
+                  <h3 className="text-xl font-semibold mb-3 text-gray-900 group-hover:text-brand-600 transition-colors">
                     {benefit.title}
                   </h3>
                   <p className="text-gray-600 leading-relaxed group-hover:text-gray-700 transition-colors">

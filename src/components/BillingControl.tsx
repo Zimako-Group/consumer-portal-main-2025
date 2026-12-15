@@ -9,8 +9,8 @@ export default function BillingControl() {
   return (
     <section className="relative py-8 overflow-hidden bg-gradient-to-b from-gray-50 to-white">
       {/* Decorative Elements */}
-      <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-orange-100 rounded-full filter blur-[100px] opacity-20 transform translate-x-1/3 -translate-y-1/3" />
-      <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-orange-200 rounded-full filter blur-[100px] opacity-20 transform -translate-x-1/3 translate-y-1/3" />
+      <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-brand-100 rounded-full filter blur-[100px] opacity-20 transform translate-x-1/3 -translate-y-1/3" />
+      <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-brand-200 rounded-full filter blur-[100px] opacity-20 transform -translate-x-1/3 translate-y-1/3" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative">
@@ -25,7 +25,7 @@ export default function BillingControl() {
               >
                 {/* Section Label */}
                 <div className="inline-block mb-4">
-                  <span className="px-6 py-2 rounded-full text-lg font-medium bg-gradient-to-r from-orange-50 to-orange-100 text-orange-600 flex items-center gap-2 shadow-sm">
+                  <span className="px-6 py-2 rounded-full text-lg font-medium bg-gradient-to-r from-brand-50 to-brand-100 text-brand-600 flex items-center gap-2 shadow-sm">
                     <Gauge className="w-4 h-4" />
                     Meter Reading Management
                   </span>
@@ -46,7 +46,7 @@ export default function BillingControl() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setIsAuthModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-orange-600 text-white rounded-full font-semibold hover:bg-orange-700 transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 group shadow-lg shadow-orange-500/25"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-brand-600 text-white rounded-full font-semibold hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 group shadow-lg shadow-brand-500/25"
                 >
                   Click here to submit your readings
                   <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" />
@@ -74,8 +74,8 @@ export default function BillingControl() {
                 </div>
 
                 {/* Decorative Elements */}
-                <div className="absolute -bottom-4 -right-4 w-64 h-64 bg-orange-200 rounded-full opacity-20 blur-2xl" />
-                <div className="absolute -top-4 -left-4 w-64 h-64 bg-orange-100 rounded-full opacity-20 blur-2xl" />
+                <div className="absolute -bottom-4 -right-4 w-64 h-64 bg-brand-200 rounded-full opacity-20 blur-2xl" />
+                <div className="absolute -top-4 -left-4 w-64 h-64 bg-brand-100 rounded-full opacity-20 blur-2xl" />
               </div>
             </motion.div>
           </div>

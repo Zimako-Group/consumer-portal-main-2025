@@ -1,405 +1,265 @@
-import React, { useState, useEffect } from 'react';
-import { Calendar, DollarSign, Clock, Plus } from 'lucide-react';
-import { collection, addDoc, getDocs, query, where, orderBy, Timestamp } from 'firebase/firestore';
-import { db } from '../firebaseConfig';
-import { useAuth } from '../contexts/AuthContext';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { ArrowRight, CalendarDays, ChevronDown, Loader2, Plus, RefreshCw } from 'lucide-react';
+import { addDoc, collection, getDocs, orderBy, query, Timestamp, where } from 'firebase/firestore';
 import toast from 'react-hot-toast';
+import { useAuth } from '../contexts/AuthContext';
+import { db } from '../firebaseConfig';
 import { logUserActivity } from '../utils/activity';
-import DatePicker from 'react-datepicker';
-import "react-datepicker/dist/react-datepicker.css";
+import { currency, portalDate } from '../utils/portalFormat';
 
-export interface PaymentArrangementType {
+interface Arrangement {
   id: string;
+  totalAmount: number | null;
+  installmentAmount: number | null;
+  remainingAmount: number | null;
+  nextPaymentDate: Date | null;
+  status: string;
+}
+
+const timeZone = 'Africa/Johannesburg';
+const dayKey = new Intl.DateTimeFormat('sv-SE', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone });
+const dateLabel = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone });
+
+function parseAmount(value: unknown) {
+  const raw = typeof value === 'string' ? value.replace(/[,\s]/g, '') : value;
+  if (typeof raw !== 'number' && (typeof raw !== 'string' || !raw)) return null;
+  const amount = Number(raw);
+  return Number.isFinite(amount) ? amount : null;
+}
+
+function endOfArrangement(start: Date, months: number) {
+  const end = new Date(start);
+  end.setUTCDate(1);
+  end.setUTCMonth(end.getUTCMonth() + months);
+  const lastDay = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() + 1, 0)).getUTCDate();
+  end.setUTCDate(Math.min(start.getUTCDate(), lastDay));
+  return end;
+}
+
+function ArrangementCard({ plan }: { plan: Arrangement }) {
+  const { id, totalAmount, installmentAmount, remainingAmount, nextPaymentDate, status } = plan;
+  const paid = totalAmount !== null && totalAmount > 0 && remainingAmount !== null
+    ? Math.max(0, Math.min(totalAmount, totalAmount - remainingAmount))
+    : null;
+
+  return (
+    <article className="payment-plan-card">
+      <div className="payment-plan-card-header">
+        <div className="payment-plan-card-title">
+          <span className="payment-tile"><CalendarDays size={19} aria-hidden="true" /></span>
+          <div>
+            <h3>Payment plan</h3>
+            <p>Reference {id.slice(0, 8)}</p>
+          </div>
+        </div>
+        <span className="payment-plan-status" data-status={status}>{status || 'Unknown'}</span>
+      </div>
+      <dl className="payment-plan-figures">
+        <div><dt>Monthly instalment</dt><dd>{currency(installmentAmount)}</dd></div>
+        <div><dt>Next payment</dt><dd>{nextPaymentDate ? dateLabel.format(nextPaymentDate) : 'Unavailable'}</dd></div>
+        <div><dt>Remaining</dt><dd>{currency(remainingAmount)}</dd></div>
+      </dl>
+      {paid !== null && totalAmount !== null && (
+        <div className="payment-plan-progress">
+          <progress value={paid} max={totalAmount} aria-label="Amount paid toward arrangement" />
+          <span>{currency(paid)} paid of {currency(totalAmount)}</span>
+        </div>
+      )}
+    </article>
+  );
+}
+
+export default function PaymentArrangement({ accountNumber, balance, initiallyOpen }: {
   accountNumber: string;
-  totalAmount: number;
-  installmentAmount: number;
-  startDate: string;
-  endDate: string;
-  nextPaymentDate: string;
-  status: 'active' | 'completed' | 'defaulted';
-  remainingAmount: number;
-  createdAt: Date;
-}
-
-interface PaymentArrangementFormData {
-  totalAmount: string;
-  installmentAmount: string;
-  startDate: Date;
-  numberOfMonths: string;
-}
-
-export default function PaymentArrangement() {
-  const { currentUser, userData } = useAuth();
-  const [arrangements, setArrangements] = useState<PaymentArrangementType[]>([]);
-  const [showForm, setShowForm] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [customerData, setCustomerData] = useState<{ outstandingBalance: number } | null>(null);
-  const [formData, setFormData] = useState<PaymentArrangementFormData>({
-    totalAmount: '',
-    installmentAmount: '',
-    startDate: new Date(),
-    numberOfMonths: ''
-  });
+  balance: number | null;
+  initiallyOpen: boolean;
+}) {
+  const { currentUser, loading: authLoading } = useAuth();
+  const userId = currentUser?.uid;
+  const [plans, setPlans] = useState<Arrangement[]>();
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [readAttempt, setReadAttempt] = useState(-1);
+  const [showForm, setShowForm] = useState(initiallyOpen);
+  const [monthlyAmount, setMonthlyAmount] = useState('');
+  const [start, setStart] = useState(() => dayKey.format(new Date()));
+  const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
+  const formHeading = useRef<HTMLHeadingElement>(null);
+  const toggleButton = useRef<HTMLButtonElement>(null);
+  const shouldFocusForm = useRef(false);
 
   useEffect(() => {
-    if (currentUser && userData?.accountNumber) {
-      Promise.all([fetchCustomerData(), fetchArrangements()])
-        .catch(error => {
-          console.error('Error initializing data:', error);
-          toast.error('Failed to load data. Please try again.');
-        })
-        .finally(() => setIsLoading(false));
-    } else {
-      setIsLoading(false);
-    }
-  }, [currentUser, userData]);
-
-  const fetchCustomerData = async () => {
-    try {
-      if (!currentUser || !userData?.accountNumber) return;
-
-      const customersRef = collection(db, 'customers');
-      const q = query(customersRef, where('accountNumber', '==', userData.accountNumber));
-      const querySnapshot = await getDocs(q);
-
-      if (!querySnapshot.empty) {
-        const data = querySnapshot.docs[0].data();
-        const outstandingBalance = data.outstandingTotalBalance || 0;
-        setCustomerData({ outstandingBalance });
-        setFormData(prev => ({
-          ...prev,
-          totalAmount: outstandingBalance.toString()
+    if (!userId || !accountNumber) return;
+    let cancelled = false;
+    setFailed(false);
+    async function loadArrangements() {
+      try {
+        if (!db) throw new Error('Payment arrangements unavailable');
+        const all = await getDocs(query(collection(db, 'paymentArrangements'),
+          where('accountNumber', '==', accountNumber), orderBy('createdAt', 'desc')));
+        if (cancelled) return;
+        setPlans(all.docs.map(item => {
+          const plan = item.data();
+          return {
+            id: item.id,
+            totalAmount: parseAmount(plan.totalAmount),
+            installmentAmount: parseAmount(plan.installmentAmount),
+            remainingAmount: parseAmount(plan.remainingAmount),
+            nextPaymentDate: portalDate(plan.nextPaymentDate),
+            status: typeof plan.status === 'string' ? plan.status.toLowerCase().trim() : '',
+          };
         }));
-      } else {
-        throw new Error('Customer data not found');
+      } catch {
+        if (!cancelled) setFailed(true);
+      } finally {
+        if (!cancelled) setReadAttempt(attempt);
       }
-    } catch (error) {
-      console.error('Error fetching customer data:', error);
-      toast.error('Failed to load customer data');
-      throw error;
     }
-  };
+    void loadArrangements();
+    return () => { cancelled = true; };
+  }, [userId, accountNumber, attempt]);
 
-  const calculateMonths = (amount: number, installment: number) => {
-    if (!installment || installment <= 0) return '';
-    const months = Math.ceil(amount / installment);
-    return months.toString();
-  };
-
-  const handleInstallmentChange = (value: string) => {
-    const installment = parseFloat(value);
-    const total = parseFloat(formData.totalAmount);
-    
-    setFormData(prev => ({
-      ...prev,
-      installmentAmount: value,
-      numberOfMonths: calculateMonths(total, installment)
-    }));
-  };
-
-  const fetchArrangements = async () => {
-    try {
-      if (!currentUser || !userData?.accountNumber) return;
-
-      const arrangementsRef = collection(db, 'paymentArrangements');
-      const q = query(
-        arrangementsRef,
-        where('accountNumber', '==', userData.accountNumber),
-        orderBy('createdAt', 'desc')
-      );
-
-      const querySnapshot = await getDocs(q);
-      const fetchedArrangements: PaymentArrangementType[] = [];
-
-      querySnapshot.forEach((doc) => {
-        const data = doc.data();
-        fetchedArrangements.push({
-          id: doc.id,
-          accountNumber: data.accountNumber,
-          totalAmount: data.totalAmount,
-          installmentAmount: data.installmentAmount,
-          startDate: data.startDate,
-          endDate: data.endDate,
-          nextPaymentDate: data.nextPaymentDate,
-          status: data.status,
-          remainingAmount: data.remainingAmount,
-          createdAt: data.createdAt.toDate()
-        });
-      });
-
-      setArrangements(fetchedArrangements);
-    } catch (error) {
-      console.error('Error fetching arrangements:', error);
-      toast.error('Failed to load payment arrangements');
-      throw error;
+  useEffect(() => {
+    if (showForm && shouldFocusForm.current) {
+      formHeading.current?.focus();
+      shouldFocusForm.current = false;
     }
-  };
+  }, [showForm]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+  const today = dayKey.format(new Date());
+  const totalCents = Math.round((balance ?? 0) * 100);
+  const parsedMonthly = parseAmount(monthlyAmount);
+  const monthlyCents = Math.round((parsedMonthly ?? 0) * 100);
+  const validMonthly = parsedMonthly !== null && Number.isSafeInteger(monthlyCents) &&
+    Math.abs(parsedMonthly * 100 - monthlyCents) < 0.000001 && monthlyCents >= 100 && monthlyCents <= totalCents;
+  const months = validMonthly ? Math.ceil(totalCents / monthlyCents) : 0;
+  const finalCents = months ? totalCents - (months - 1) * monthlyCents : 0;
+  const loading = authLoading || (!!userId && !!accountNumber && readAttempt !== attempt);
+  const canCreate = !!userId && !!accountNumber && Number.isSafeInteger(totalCents) && totalCents >= 100;
+  const startDate = new Date(start + 'T12:00:00+02:00');
+  const validStart = /^\d{4}-\d{2}-\d{2}$/.test(start) && Number.isFinite(startDate.getTime()) && start >= today;
+  const endDate = validStart ? endOfArrangement(startDate, months) : null;
+  const validPlan = canCreate && validMonthly && validStart && endDate !== null && Number.isFinite(endDate.getTime());
 
+  async function createArrangement(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!validPlan || !db || !userId || !endDate || loading || savingRef.current) return;
+    savingRef.current = true;
+    setSaving(true);
+    const amount = totalCents / 100;
+    const installment = monthlyCents / 100;
+    const data = {
+      accountNumber,
+      totalAmount: amount,
+      installmentAmount: installment,
+      startDate: startDate.toISOString(),
+      endDate: endDate.toISOString(),
+      nextPaymentDate: startDate.toISOString(),
+      status: 'active',
+      remainingAmount: amount,
+      createdAt: Timestamp.now(),
+      updatedAt: Timestamp.now(),
+    };
     try {
-      if (!currentUser || !userData?.accountNumber) {
-        toast.error('Please log in to create a payment arrangement');
-        return;
-      }
-
-      // Validate inputs
-      const totalAmount = parseFloat(formData.totalAmount);
-      const installmentAmount = parseFloat(formData.installmentAmount);
-      const months = parseInt(formData.numberOfMonths);
-
-      if (isNaN(totalAmount) || isNaN(installmentAmount) || isNaN(months)) {
-        toast.error('Please enter valid numbers');
-        return;
-      }
-
-      if (installmentAmount <= 0) {
-        toast.error('Monthly installment must be greater than 0');
-        return;
-      }
-
-      if (installmentAmount * months < totalAmount) {
-        toast.error('Total installments should cover the total amount');
-        return;
-      }
-
-      const endDate = new Date(formData.startDate);
-      endDate.setMonth(endDate.getMonth() + months);
-
-      const arrangementData = {
-        accountNumber: userData.accountNumber,
-        totalAmount,
-        installmentAmount,
-        startDate: formData.startDate.toISOString(),
-        endDate: endDate.toISOString(),
-        nextPaymentDate: formData.startDate.toISOString(),
-        status: 'active' as const,
-        remainingAmount: totalAmount,
-        createdAt: Timestamp.now(),
-        updatedAt: Timestamp.now()
-      };
-
-      const docRef = await addDoc(collection(db, 'paymentArrangements'), arrangementData);
-
-      // Log the activity
-      await logUserActivity(
-        currentUser.uid,
-        'PAYMENT_ARRANGEMENT_CREATED',
-        `Created payment arrangement for R${totalAmount.toFixed(2)}`,
-        {
-          arrangementId: docRef.id,
-          totalAmount,
-          installmentAmount,
-          numberOfMonths: months,
-          startDate: formData.startDate.toISOString(),
-          endDate: endDate.toISOString()
-        }
-      );
-
-      await fetchArrangements(); // Refresh the arrangements list
-      toast.success('Payment arrangement created successfully');
+      const saved = await addDoc(collection(db, 'paymentArrangements'), data);
+      setPlans(previous => [{
+        id: saved.id,
+        totalAmount: amount,
+        installmentAmount: installment,
+        remainingAmount: amount,
+        nextPaymentDate: startDate,
+        status: data.status,
+      }, ...(previous ?? []).filter(plan => plan.id !== saved.id)]);
       setShowForm(false);
-      setFormData({
-        totalAmount: customerData?.outstandingBalance.toString() || '',
-        installmentAmount: '',
-        startDate: new Date(),
-        numberOfMonths: ''
-      });
-    } catch (error) {
-      console.error('Error creating arrangement:', error);
-      toast.error('Failed to create payment arrangement');
+      setMonthlyAmount('');
+      setStart(today);
+      toast.success('Payment arrangement created');
+      void logUserActivity(userId, 'payment_arrangement', 'Created payment arrangement', { amount })
+        .catch(() => { /* The arrangement has already been saved. */ });
+    } catch {
+      toast.error('Couldn’t create the arrangement. Please try again.');
     } finally {
-      setIsSubmitting(false);
+      savingRef.current = false;
+      setSaving(false);
     }
-  };
-
-  const handleMakePayment = async (arrangementId: string) => {
-    // Implement payment logic here
-    toast.info('Payment functionality coming soon!');
-  };
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'active':
-        return 'text-green-600 bg-green-50 dark:bg-green-900/20';
-      case 'completed':
-        return 'text-blue-600 bg-blue-50 dark:bg-blue-900/20';
-      case 'defaulted':
-        return 'text-red-600 bg-red-50 dark:bg-red-900/20';
-      default:
-        return 'text-gray-600 bg-gray-50 dark:bg-gray-900/20';
-    }
-  };
-
-  if (!currentUser || !userData?.accountNumber) {
-    return (
-      <div className="text-center text-gray-600 dark:text-gray-400 py-8">
-        Please log in to view payment arrangements
-      </div>
-    );
-  }
-
-  if (isLoading) {
-    return (
-      <div className="flex justify-center items-center py-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-theme"></div>
-      </div>
-    );
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-base sm:text-lg font-medium text-gray-900 dark:text-white">Payment Arrangements</h2>
-        <button
-          onClick={() => setShowForm(!showForm)}
-          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-theme hover:bg-theme/90"
-        >
-          <Plus className="w-5 h-5 mr-2" />
-          New Arrangement
-        </button>
-      </div>
-
-      {showForm && (
-        <div className="bg-white dark:bg-dark-card rounded-lg shadow-sm p-6">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-            Create New Payment Arrangement
-          </h3>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Total Amount Due (R)
-              </label>
-              <input
-                type="number"
-                value={formData.totalAmount}
-                disabled
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-theme focus:ring-theme dark:bg-dark-hover dark:border-dark-border dark:text-white bg-gray-100 cursor-not-allowed"
-              />
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                This is your current outstanding balance
-              </p>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Monthly Installment (R)
-              </label>
-              <input
-                type="number"
-                value={formData.installmentAmount}
-                onChange={(e) => handleInstallmentChange(e.target.value)}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-theme focus:ring-theme dark:bg-dark-hover dark:border-dark-border dark:text-white"
-                required
-                min="1"
-              />
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Enter how much you can pay monthly
-              </p>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Start Date
-              </label>
-              <DatePicker
-                selected={formData.startDate}
-                onChange={(date) => setFormData(prev => ({ ...prev, startDate: date || new Date() }))}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-theme focus:ring-theme dark:bg-dark-hover dark:border-dark-border dark:text-white"
-                dateFormat="yyyy-MM-dd"
-                minDate={new Date()}
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Number of Months to Pay Off
-              </label>
-              <input
-                type="text"
-                value={formData.numberOfMonths}
-                disabled
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-theme focus:ring-theme dark:bg-dark-hover dark:border-dark-border dark:text-white bg-gray-100 cursor-not-allowed"
-              />
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                {formData.numberOfMonths ? 
-                  `It will take ${formData.numberOfMonths} months to pay off R${formData.totalAmount} at R${formData.installmentAmount} per month` :
-                  'Enter a monthly installment amount to see how long it will take to pay off'
-                }
-              </p>
-            </div>
-            <div className="flex justify-end">
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-theme hover:bg-theme/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-theme disabled:opacity-50"
-              >
-                {isSubmitting ? 'Creating...' : 'Create Arrangement'}
-              </button>
-            </div>
-          </form>
+    <section id="payment-arrangements" className="payment-panel payment-arrangements" aria-labelledby="payment-plan-heading">
+      <header className="payment-arrangements-header">
+        <div>
+          <h2 id="payment-plan-heading">Payment arrangements</h2>
+          {plans && <p>{plans.length} {plans.length === 1 ? 'plan' : 'plans'}</p>}
         </div>
+        <button ref={toggleButton} type="button" className="payment-new-plan" aria-expanded={showForm && canCreate}
+          aria-controls={showForm && canCreate ? 'payment-plan-form' : undefined} disabled={!canCreate || saving} onClick={() => {
+            shouldFocusForm.current = !showForm;
+            setShowForm(!showForm);
+          }}>
+          {showForm && canCreate ? <ChevronDown size={17} aria-hidden="true" /> : <Plus size={17} aria-hidden="true" />}
+          {showForm && canCreate ? 'Close form' : 'New arrangement'}
+        </button>
+      </header>
+
+      {showForm && canCreate && (
+        <form id="payment-plan-form" className="payment-plan-form" onSubmit={createArrangement}>
+          <h3 tabIndex={-1} ref={formHeading}>Set up a payment plan</h3>
+          <div className="payment-form-grid">
+            <div className="payment-form-inputs">
+              <label>Monthly instalment
+                <span className="payment-money-input">
+                  <span aria-hidden="true">R</span>
+                  <input name="monthlyAmount" type="number" inputMode="decimal" min="1" max={(totalCents / 100).toFixed(2)}
+                    step="0.01" placeholder="0.00" required value={monthlyAmount} disabled={saving}
+                    onChange={event => setMonthlyAmount(event.target.value)} />
+                </span>
+              </label>
+              <label>First payment date
+                <input type="date" name="startDate" required min={today} value={start} disabled={saving}
+                  onChange={event => setStart(event.target.value)} />
+              </label>
+              {monthlyAmount && !validMonthly && (
+                <p className="payment-form-note">Enter an amount from R 1 up to the outstanding balance, with up to two decimal places.</p>
+              )}
+            </div>
+            <dl className="payment-plan-estimate" aria-live="polite">
+              <div><dt>Balance to arrange</dt><dd>{currency(totalCents / 100)}</dd></div>
+              <div><dt>Estimated instalments</dt><dd>{months || '—'}</dd></div>
+              {months > 0 && <div><dt>Final instalment</dt><dd>{currency(finalCents / 100)}</dd></div>}
+            </dl>
+          </div>
+          <div className="payment-form-footer">
+            <button type="button" className="payment-quiet" disabled={saving} onClick={() => {
+              setShowForm(false);
+              toggleButton.current?.focus();
+            }}>Cancel</button>
+            <button type="submit" className="payment-solid" disabled={!validPlan || saving || loading}>
+              {saving ? 'Creating…' : 'Create arrangement'} <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
+        </form>
       )}
 
-      <div className="space-y-4">
-        {arrangements.length === 0 ? (
-          <div className="text-center text-gray-600 dark:text-gray-400 py-8">
-            No payment arrangements found
-          </div>
-        ) : (
-          arrangements.map((arrangement) => (
-            <div key={arrangement.id} className="bg-white dark:bg-dark-card rounded-lg shadow-sm p-6">
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                    Payment Plan #{arrangement.id.slice(0, 8)}
-                  </h3>
-                  <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium mt-2 ${getStatusColor(arrangement.status)}`}>
-                    {arrangement.status.charAt(0).toUpperCase() + arrangement.status.slice(1)}
-                  </span>
-                </div>
-                <button
-                  onClick={() => handleMakePayment(arrangement.id)}
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-theme hover:bg-theme/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-theme"
-                >
-                  Make Payment
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="flex items-center">
-                  <DollarSign className="w-5 h-5 text-gray-400 mr-2" />
-                  <div>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">Monthly Payment</p>
-                    <p className="text-base font-medium text-gray-900 dark:text-white">
-                      R {arrangement.installmentAmount.toFixed(2)}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center">
-                  <Calendar className="w-5 h-5 text-gray-400 mr-2" />
-                  <div>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">Next Payment</p>
-                    <p className="text-base font-medium text-gray-900 dark:text-white">
-                      {new Date(arrangement.nextPaymentDate).toLocaleDateString()}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center">
-                  <Clock className="w-5 h-5 text-gray-400 mr-2" />
-                  <div>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">Remaining Amount</p>
-                    <p className="text-base font-medium text-gray-900 dark:text-white">
-                      R {arrangement.remainingAmount.toFixed(2)}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))
-        )}
-      </div>
-    </div>
+      {loading ? (
+        <div className="payment-plan-state" role="status"><Loader2 size={19} className="motion-safe:animate-spin" /> Loading arrangements…</div>
+      ) : failed ? (
+        <div className="payment-plan-state" role="alert">Arrangements couldn’t load.
+          <button type="button" className="payment-quiet" onClick={() => setAttempt(attempt + 1)}><RefreshCw size={15} /> Retry</button>
+        </div>
+      ) : !plans?.length && (
+        <div className="payment-plan-state"><CalendarDays size={18} aria-hidden="true" />
+          {accountNumber ? 'No payment arrangements yet.' : 'No municipal account is linked.'}
+        </div>
+      )}
+      {!!plans?.length && (
+        <>
+          <div className="payment-plan-list">{plans.map(plan => <ArrangementCard key={plan.id} plan={plan} />)}</div>
+          {plans.some(plan => plan.status === 'active') && (
+            <p className="payment-instalment-note">Online instalment payments are currently unavailable.</p>
+          )}
+        </>
+      )}
+    </section>
   );
 }

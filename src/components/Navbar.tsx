@@ -1,8 +1,8 @@
+import BrandLogo from './BrandLogo';
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { LogIn, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link as ScrollLink } from 'react-scroll';
 import AuthModal from './AuthModal';
 
 interface NavbarProps {
@@ -26,9 +26,9 @@ export default function Navbar({ onLoginSuccess, onNewUserSignup }: NavbarProps)
   }, []);
 
   const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    e.preventDefault();
     const element = document.getElementById(targetId);
     if (element) {
+      e.preventDefault();
       const offset = 80; // Height of the fixed navbar
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - offset;
@@ -43,71 +43,57 @@ export default function Navbar({ onLoginSuccess, onNewUserSignup }: NavbarProps)
     }
   };
 
+  const isHome = location.pathname === '/';
   const navLinks = [
     { href: '#features', label: 'Features' },
     { href: '#about', label: 'About' },
     { href: '#contact', label: 'Contact' },
     { href: '#faq', label: 'FAQ' }
-  ];
+  ].map(({ href, label }) => ({
+    label,
+    href: isHome ? href : href === '#features' ? '/#features' : href.replace('#', '/'),
+    onClick: isHome
+      ? (event: React.MouseEvent<HTMLAnchorElement>) => handleSmoothScroll(event, href.slice(1))
+      : undefined,
+  }));
+
+  const brand = (
+    <span className="flex items-center gap-3 sm:gap-4">
+      <BrandLogo className="h-[68px]" />
+      <span className="border-l border-brand-gold pl-3 sm:pl-4 text-[10px] sm:text-xs leading-relaxed tracking-[0.09em] uppercase font-bold text-brand-navy">
+        Smart Metering &amp;<br />Revenue Enhancement
+      </span>
+    </span>
+  );
 
   return (
     <>
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className={`fixed w-full z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-white shadow-lg'
-            : 'bg-transparent'
-        }`}
+        className={`fixed w-full z-50 bg-white transition-shadow duration-300 ${isScrolled ? 'shadow-lg' : ''}`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
-            {/* Logo */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="flex items-center space-x-2"
+            <Link
+              to="/"
+              aria-label="STCT Group home"
+              onClick={isHome ? (e) => handleSmoothScroll(e, 'hero') : undefined}
             >
-              <div className={`text-xl sm:text-2xl font-bold transition-colors duration-300 ${
-                isScrolled ? 'text-orange-600' : 'text-white'
-              }`}>
-                {location.pathname === '/' ? (
-                  <ScrollLink
-                    to="hero"
-                    smooth={true}
-                    duration={500}
-                    className="cursor-pointer hover:text-orange-600 transition-colors"
-                  >
-                    Mohokare Local Municipality
-                  </ScrollLink>
-                ) : (
-                  <Link
-                    to="/"
-                    className="hover:text-orange-600 transition-colors"
-                  >
-                    Mohokare Local Municipality
-                  </Link>
-                )}
-              </div>
-            </motion.div>
+              {brand}
+            </Link>
 
             {/* Desktop Menu */}
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center space-x-5 lg:space-x-8">
               {navLinks.map((link, index) => (
                 <motion.a
                   key={link.href}
                   href={link.href}
-                  onClick={(e) => handleSmoothScroll(e, link.href.substring(1))}
+                  onClick={link.onClick}
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * (index + 1) }}
-                  className={`font-medium transition-colors duration-300 cursor-pointer ${
-                    isScrolled
-                      ? 'text-gray-700 hover:text-orange-600'
-                      : 'text-white/90 hover:text-white'
-                  }`}
+                  className="font-medium transition-colors text-brand-navy hover:text-[#936619]"
                 >
                   {link.label}
                 </motion.a>
@@ -117,7 +103,7 @@ export default function Navbar({ onLoginSuccess, onNewUserSignup }: NavbarProps)
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
                 onClick={() => setIsAuthModalOpen(true)}
-                className="bg-orange-600 text-white px-6 py-2.5 rounded-full font-medium flex items-center space-x-2 hover:bg-orange-700 transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+                className="bg-brand-navy text-white px-6 py-2.5 rounded-full font-medium flex items-center space-x-2 hover:bg-brand-500 transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-brand-gold focus:ring-offset-2"
               >
                 <LogIn size={18} />
                 <span>Login</span>
@@ -132,11 +118,9 @@ export default function Navbar({ onLoginSuccess, onNewUserSignup }: NavbarProps)
             >
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={`p-2 rounded-lg transition-colors ${
-                  isScrolled
-                    ? 'text-gray-700 hover:bg-gray-100'
-                    : 'text-white hover:bg-white/10'
-                }`}
+                aria-label={isMobileMenuOpen ? 'Close navigation' : 'Open navigation'}
+                aria-expanded={isMobileMenuOpen}
+                className="p-2 rounded-lg text-brand-navy hover:bg-gray-100"
               >
                 {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -157,8 +141,8 @@ export default function Navbar({ onLoginSuccess, onNewUserSignup }: NavbarProps)
                     <a
                       key={link.href}
                       href={link.href}
-                      onClick={(e) => handleSmoothScroll(e, link.href.substring(1))}
-                      className="block px-4 py-3 rounded-lg text-gray-700 font-medium hover:bg-orange-50 hover:text-orange-600 transition-colors"
+                      onClick={link.onClick}
+                      className="block px-4 py-3 rounded-lg text-gray-700 font-medium hover:bg-brand-50 hover:text-brand-navy transition-colors"
                     >
                       {link.label}
                     </a>
@@ -168,7 +152,7 @@ export default function Navbar({ onLoginSuccess, onNewUserSignup }: NavbarProps)
                       setIsAuthModalOpen(true);
                       setIsMobileMenuOpen(false);
                     }}
-                    className="w-full mt-2 px-4 py-3 bg-orange-600 text-white rounded-lg font-medium hover:bg-orange-700 transition-colors flex items-center justify-center space-x-2"
+                    className="w-full mt-2 px-4 py-3 bg-brand-navy text-white rounded-lg font-medium hover:bg-brand-500 transition-colors flex items-center justify-center space-x-2"
                   >
                     <LogIn size={18} />
                     <span>Login</span>

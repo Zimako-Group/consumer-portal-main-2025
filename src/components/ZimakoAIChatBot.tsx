@@ -24,7 +24,7 @@ const ZimakoAIChatBot: React.FC<ChatBotProps> = ({ isOpen, onClose, userName }) 
     if (isOpen) {
       const hour = new Date().getHours();
       const greeting = hour < 12 ? 'Good Morning' : hour < 18 ? 'Good Afternoon' : 'Good Evening';
-      const initialMessage = `${greeting}, ${userName}! I am Zimako AI ChatBot, your AI ChatBot Assistant. How may I assist you today?`;
+      const initialMessage = `${greeting}, ${userName}! I'm the STCT Group assistant. How may I assist you today?`;
       setMessages([{ type: 'bot', content: initialMessage, timestamp: new Date() }]);
       
       document.body.style.overflow = 'hidden';
@@ -92,7 +92,7 @@ const ZimakoAIChatBot: React.FC<ChatBotProps> = ({ isOpen, onClose, userName }) 
           <div className="flex items-center gap-3">
             <Bot className="w-8 h-8 text-white" />
             <div>
-              <h2 className="text-2xl font-bold text-white">Zimako AI ChatBot</h2>
+              <h2 className="text-2xl font-bold text-white">STCT Group Assistant</h2>
               <p className="text-sm text-blue-100 opacity-90">Your AI Assistant</p>
             </div>
           </div>

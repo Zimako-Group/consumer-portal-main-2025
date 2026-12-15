@@ -165,18 +165,18 @@ https://consumerportal.co.za/statement
 Thank you for your prompt attention to this matter.
 
 Best regards,
-The Zimako Team`,
+The STCT Group Team`,
       type: 'payment_reminder'
     },
     {
       id: 'custom',
-      subject: 'Important Notice from Zimako',
+      subject: 'Important Notice from STCT Group',
       content: `Dear {{customerName}},
 
 [Your custom message here]
 
 Best regards,
-The Zimako Team`,
+The STCT Group Team`,
       type: 'custom'
     }
   ];
@@ -545,7 +545,7 @@ The Zimako Team`,
       // Create test email content
       const testEmailContent = `Dear Test User,
 
-This is a test email from your Zimako Bulk Email Dashboard!
+This is a test email from your STCT Group Bulk Email Dashboard!
 
 Your monthly statement for ${getCurrentMonth()} would normally be available for download.
 
@@ -555,7 +555,7 @@ https://consumerportal.co.za/statement
 This email was sent using Resend's sandbox domain for testing purposes.
 
 Best regards,
-The Zimako Team`;
+The STCT Group Team`;
 
       // Send test email using the email service
       const result = await sendBulkEmailsService({

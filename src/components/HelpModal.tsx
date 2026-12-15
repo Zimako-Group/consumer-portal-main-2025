@@ -84,7 +84,7 @@ const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
               {/* Content */}
               <div className="p-4 space-y-3">
                 <h2 className="text-lg font-semibold text-white">
-                  Welcome to the Mohokare Consumer Portal!
+                  Welcome to the STCT Group Consumer Portal!
                 </h2>
                 <div className="space-y-2 text-sm text-gray-300">
                   <p>
@@ -105,8 +105,8 @@ const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
                 {/* Signature */}
                 <div className="mt-4 pt-3 border-t border-gray-700">
                   <p className="text-right">
-                    <span className="inline-block font-['Dancing_Script'] text-lg text-blue-400 italic transform -rotate-2 hover:rotate-0 transition-transform duration-300 cursor-default">
-                      — Zimako Dev Team
+                    <span className="inline-block font-['Dancing_Script'] text-lg text-brand-gold italic transform -rotate-2 hover:rotate-0 transition-transform duration-300 cursor-default">
+                      — STCT Group
                     </span>
                   </p>
                 </div>

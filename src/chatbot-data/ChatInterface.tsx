@@ -40,7 +40,7 @@ const ChatInterface: React.FC = () => {
     // Add welcome message
     const welcomeMessage: Message = {
       id: 'welcome',
-      text: "👋 Hi! I'm ZimakoAI, your friendly assistant. How can I help you today?",
+      text: "👋 Hi! I'm STCT Group Assistant, your friendly assistant. How can I help you today?",
       sender: 'bot',
       timestamp: new Date(),
     };
@@ -136,7 +136,7 @@ const ChatInterface: React.FC = () => {
             <IoChatbubble className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-white">ZimakoAI</h2>
+            <h2 className="text-xl font-semibold text-white">STCT Group Assistant</h2>
             <p className="text-sm text-gray-400">Powered by advanced sentiment analysis</p>
           </div>
         </div>

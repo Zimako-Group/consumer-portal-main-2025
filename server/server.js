@@ -81,7 +81,7 @@ app.get('/api/test-resend', async (req, res) => {
     
     // Test with a simple API call (this won't send an email, just validates the API key)
     const testResponse = await resend.emails.send({
-      from: 'Zimako <noreply@consumerportal.co.za>',
+      from: 'STCT Group <noreply@consumerportal.co.za>',
       to: 'test@example.com', // This will fail but should give us API validation info
       subject: 'Test',
       html: 'Test'
@@ -162,7 +162,7 @@ app.post('/api/send-emails', async (req, res) => {
           
           // Send email
           const response = await resend.emails.send({
-            from: 'Zimako <noreply@consumerportal.co.za>', // Using verified domain
+            from: 'STCT Group <noreply@consumerportal.co.za>', // Using verified domain
             to: recipient.email,
             subject: personalizedSubject,
             html: htmlContent,

@@ -63,7 +63,7 @@ app.post('/api/send-emails', async (req, res) => {
           
           // Send email
           const response = await resend.emails.send({
-            from: 'Zimako <onboarding@resend.dev>', // Using Resend's sandbox domain
+            from: 'STCT Group <onboarding@resend.dev>', // Using Resend's sandbox domain
             to: recipient.email,
             subject: personalizedSubject,
             html: htmlContent,

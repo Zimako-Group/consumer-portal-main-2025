@@ -39,6 +39,18 @@ export default {
         'ripple-3': 'ripple-3 3s infinite ease-out 2s'
       },
       colors: {
+        brand: {
+          navy: '#1c2233',
+          gold: '#d4a44d',
+          50: '#fdf9ef',
+          100: '#f9edcf',
+          200: '#f2dba2',
+          300: '#e7bf70',
+          400: '#d4a44d',
+          500: '#334057',
+          600: '#1c2233',
+          700: '#101624',
+        },
         theme: {
           DEFAULT: '#f97316',
           dark: '#f97316',
