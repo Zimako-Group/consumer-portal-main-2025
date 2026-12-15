@@ -1,3 +1,4 @@
+import BrandLogo from './BrandLogo';
 import React, { useState } from 'react';
 import { db } from '../firebaseConfig';
 import { collection, getDocs } from 'firebase/firestore';
@@ -198,25 +199,14 @@ const QuickStatementDownload: React.FC = () => {
 
 
   return (
-    <div className="min-h-screen bg-orange-500">
+    <div className="min-h-screen bg-brand-navy">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-md mx-auto sm:max-w-lg md:max-w-xl lg:max-w-2xl">
-          {/* Add extra padding at the top to prevent overlap with any fixed headers */}
-          <div className="pt-10 sm:pt-16"></div>
-          
-          {/* Header */}
           <div className="text-center mb-8">
-            {/* Municipality Name */}
-            <h1 className="text-3xl font-bold text-white mb-6">
-              Mohokare Local Municipality
-            </h1>
-            
-            <div className="inline-block bg-white dark:bg-gray-800 p-3 rounded-full shadow-md mb-6">
-              <FileText className="text-blue-600 dark:text-blue-400" size={32} />
-            </div>
-            <h2 className="text-2xl font-bold text-white mb-2">
+            <BrandLogo className="mx-auto h-24 mb-5" />
+            <h1 className="text-2xl font-bold text-white mb-2">
               Quick Statement Download
-            </h2>
+            </h1>
             <p className="text-white">
               Enter the last 4 digits of your phone number to download your municipal statement
             </p>
@@ -255,7 +245,7 @@ const QuickStatementDownload: React.FC = () => {
               <button
                 onClick={handleSearch}
                 disabled={isLoading || phoneDigits.length !== 4}
-                className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 flex items-center justify-center"
+                className="w-full bg-brand-navy hover:bg-brand-500 disabled:bg-gray-400 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 flex items-center justify-center"
               >
                 {isLoading ? (
                   <>
@@ -271,10 +261,10 @@ const QuickStatementDownload: React.FC = () => {
               </button>
 
               {/* Info Section */}
-              <div className="mt-6 p-3 sm:p-4 bg-orange-50 rounded-lg">
+              <div className="mt-6 p-3 sm:p-4 bg-brand-50 rounded-lg">
                 <div className="flex flex-col sm:flex-row sm:items-start">
-                  <AlertCircle className="text-orange-500 mr-2 mt-0.5 hidden sm:block" size={16} />
-                  <div className="text-sm text-orange-700">
+                  <AlertCircle className="text-brand-500 mr-2 mt-0.5 hidden sm:block" size={16} />
+                  <div className="text-sm text-brand-700">
                     <p className="font-medium mb-1">How it works:</p>
                     <ul className="list-disc list-inside space-y-1 text-xs">
                       <li>Enter the last 4 digits of your phone number</li>
@@ -300,12 +290,12 @@ const QuickStatementDownload: React.FC = () => {
               </div>
 
               {/* Customer Info */}
-              <div className="bg-orange-50 dark:bg-gray-700 rounded-lg p-4 sm:p-6 mb-6 border-l-4 border-orange-500 text-center">
+              <div className="bg-brand-50 dark:bg-gray-700 rounded-lg p-4 sm:p-6 mb-6 border-l-4 border-brand-500 text-center">
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-4 text-lg">Account Details</h3>
                 <div className="space-y-3">
                   <div className="flex flex-col items-center">
                     <span className="text-sm text-gray-500 dark:text-gray-400">Account Number</span>
-                    <p className="text-lg font-bold text-orange-600 dark:text-white">
+                    <p className="text-lg font-bold text-brand-600 dark:text-white">
                       {customer?.accountNumber || 'N/A'}
                     </p>
                   </div>
@@ -317,7 +307,7 @@ const QuickStatementDownload: React.FC = () => {
                   </div>
                   <div className="flex flex-col items-center">
                     <span className="text-sm text-gray-500 dark:text-gray-400">Outstanding Balance</span>
-                    <p className="text-xl font-bold text-orange-600 dark:text-white">
+                    <p className="text-xl font-bold text-brand-600 dark:text-white">
                       R{(customer?.outstandingTotalBalance || 0).toFixed(2)}
                     </p>
                   </div>
@@ -336,7 +326,7 @@ const QuickStatementDownload: React.FC = () => {
                 
                 <button
                   onClick={handlePayNow}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 flex items-center justify-center"
+                  className="w-full bg-brand-navy hover:bg-brand-500 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 flex items-center justify-center"
                 >
                   <CreditCard className="mr-2" size={20} />
                   Pay Now
@@ -370,8 +360,8 @@ const QuickStatementDownload: React.FC = () => {
 
         {/* Footer */}
         <div className="text-center mt-8 text-white text-sm">
-          <p>Mohokare Municipality - Quick Statement Access</p>
-          <p>For support, visit <a href="https://consumerportal.co.za" className="text-white font-bold hover:text-orange-200">consumerportal.co.za</a></p>
+          <p>STCT Group Consumer Portal</p>
+          <p>For support, visit <a href="https://consumerportal.co.za" className="text-white font-bold hover:text-brand-200">consumerportal.co.za</a></p>
         </div>
       </div>
     </div>

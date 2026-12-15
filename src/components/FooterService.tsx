@@ -42,7 +42,7 @@ const services = [
     icon: Building2,
     title: 'Housing',
     description: 'Housing development projects and property management services.',
-    color: 'bg-orange-500',
+    color: 'bg-brand-500',
   },
   {
     icon: TreePine,
@@ -146,7 +146,7 @@ export default function FooterService() {
       </section>
 
       {/* Emergency Contacts */}
-      <section className="py-16 bg-orange-500">
+      <section className="py-16 bg-brand-500 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8">
             {emergencyContacts.map((contact, index) => (
@@ -158,12 +158,12 @@ export default function FooterService() {
                 transition={{ duration: 0.6 }}
                 className="bg-white rounded-xl p-6 flex items-center space-x-4"
               >
-                <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-                  <contact.icon className="w-6 h-6 text-orange-600" />
+                <div className="w-12 h-12 bg-brand-100 rounded-lg flex items-center justify-center">
+                  <contact.icon className="w-6 h-6 text-brand-600" />
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900">{contact.title}</h3>
-                  <p className="text-orange-600 font-semibold">{contact.contact}</p>
+                  <p className="text-brand-600 font-semibold">{contact.contact}</p>
                 </div>
               </motion.div>
             ))}
@@ -197,7 +197,7 @@ export default function FooterService() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="p-4 bg-white rounded-lg shadow hover:shadow-md transition-shadow text-left flex items-center space-x-3"
               >
-                <FileText className="w-5 h-5 text-orange-500" />
+                <FileText className="w-5 h-5 text-brand-500" />
                 <span className="text-gray-700">{request}</span>
               </motion.button>
             ))}
@@ -221,7 +221,7 @@ export default function FooterService() {
             <p className="text-lg text-gray-600 mb-8">
               Our dedicated team is here to help you with any municipal service inquiries
             </p>
-            <button className="bg-orange-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
+            <button className="bg-brand-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-brand-600 transition-colors">
               Contact Support
             </button>
           </motion.div>

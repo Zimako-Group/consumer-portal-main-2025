@@ -56,7 +56,7 @@ const changeLogData: ChangeLogEntry[] = [
     version: '1.0.0-beta',
     date: 'November 15, 2024',
     featured: true,
-    introMessage: "Initial beta release of Zimako Consumer Portal v1.0! Lots more coming soon though 😁",
+    introMessage: "Initial beta release of STCT Group Consumer Portal v1.0! Lots more coming soon though 😁",
     changes: [
       { type: 'added', description: 'Initial release with core functionality', important: true },
       { type: 'added', description: 'Comprehensive dashboard with key metrics' },

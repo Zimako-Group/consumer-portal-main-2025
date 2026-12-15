@@ -1,123 +1,161 @@
-import { useState, useEffect } from 'react';
-import { Sun, Moon, User, FileText, CreditCard, Activity, MessageSquare, LogOut, Settings, Clock, Home, HelpCircle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, ChevronRight, LogOut, Moon, MoreHorizontal, Search, Sun, UserRound, X } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 import { useTheme } from '../contexts/ThemeContext';
-import sidebarLogo from '../assets/sidebar-logo.png';
+import { pages, actions, groups, dock, type Navigate, type NavProps, type Destination, type Page } from './consumerNavigation';
 
-interface SidebarProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onLogout: () => void;
-  onNavigate: (view: string) => void;
+export function QuickActions({ navigate }: { navigate: Navigate }) {
+  return (
+    <section aria-labelledby="quick-actions">
+      <h2 id="quick-actions" className="portal-heading">Quick actions</h2>
+      <div className="portal-actions">
+        {actions.map(({ id, icon: Icon, label, color }) => (
+          <button className="portal-panel portal-action" key={id} onClick={() => navigate(id)}
+            title={id === 'indigent' ? 'Apply for indigent status' : label}>
+            <span className={`portal-tile ${color}`}><Icon size={23} /></span>
+            <ArrowUpRight className="portal-arrow" size={18} />
+            {label}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
 }
 
-export default function Sidebar({ isOpen, onClose, onLogout, onNavigate }: SidebarProps) {
-  const { isDarkMode: isDark, toggleTheme } = useTheme();
-  const [activeItem, setActiveItem] = useState('dashboard');
-  
-  // Set active item based on URL path on component mount
-  useEffect(() => {
-    const path = window.location.pathname;
-    if (path.includes('dashboard')) setActiveItem('dashboard');
-    else if (path.includes('account')) setActiveItem('account');
-    else if (path.includes('statements')) setActiveItem('statements');
-    // Add other path checks as needed
-  }, []);
-
-  const menuItems = [
-    { icon: <Home size={16} />, label: 'Dashboard', path: 'dashboard' },
-    { icon: <User size={16} />, label: 'My Account', path: 'account' },
-    { icon: <FileText size={16} />, label: 'Statements', path: 'statements' },
-    { icon: <CreditCard size={16} />, label: 'Payment', path: 'payment' },
-    { icon: <Activity size={16} />, label: 'Meter Readings', path: 'readings' },
-    { icon: <Clock size={16} />, label: 'Activities', path: 'activities' },
-    { icon: <MessageSquare size={16} />, label: 'Query', path: 'query' },
-    { icon: <HelpCircle size={16} />, label: 'Help', path: 'help' },
-    { icon: <Settings size={16} />, label: 'Settings', path: 'settings' },
-  ];
-
-  const handleNavigation = (path: string) => {
-    setActiveItem(path);
-    onNavigate(path);
-    onClose();
-  };
-
+function Menu({ current, navigate, onLogout }: NavProps) {
   return (
     <>
-      <div
-        className={`fixed inset-0 bg-black bg-opacity-50 transition-opacity lg:hidden ${
-          isOpen ? 'opacity-100 z-40' : 'opacity-0 pointer-events-none'
-        }`}
-        onClick={onClose}
-      />
-
-      <div
-        className={`fixed inset-y-0 left-0 w-64 bg-gradient-to-b from-white to-gray-50 dark:from-dark-bg dark:to-gray-900 shadow-xl transform transition-transform duration-200 ease-in-out z-50 lg:translate-x-0 ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
-      >
-        <div className="h-full flex flex-col">
-          <div className="p-5 border-b border-gray-100 dark:border-gray-700">
-            <div className="flex items-center justify-between">
-              <div className="flex-1 relative">
-                <div className="absolute -left-1 -top-1 w-12 h-12 bg-blue-500/20 rounded-full blur-md"></div>
-                <img
-                src={sidebarLogo}
-                alt="Mohokare Municipality"
-                className="h-12 w-auto object-contain relative z-10"
-                />
-              </div>
-              <button
-                onClick={toggleTheme}
-                className="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-200 shadow-sm hover:shadow"
-              >
-                {isDark ? (
-                  <Sun className="w-5 h-5 text-amber-500" />
-                ) : (
-                  <Moon className="w-5 h-5 text-blue-500" />
-                )}
-              </button>
-            </div>
-          </div>
-
-          <div className="flex-1 overflow-y-auto py-1">
-            <nav className="px-2 py-1 space-y-0.5">
-              {menuItems.map((item) => (
-                <button
-                  key={item.path}
-                  onClick={() => handleNavigation(item.path)}
-                  className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all duration-200 relative group
-                    ${activeItem === item.path
-                      ? 'bg-gradient-to-r from-blue-500/10 to-purple-500/10 text-blue-600 dark:text-blue-400 font-medium'
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800/50'
-                    }`}
-                >
-                  <div className={`p-1.5 rounded-md ${activeItem === item.path ? 'bg-blue-100 dark:bg-blue-900/30' : 'bg-gray-100 dark:bg-gray-800 group-hover:bg-gray-200 dark:group-hover:bg-gray-700'}`}>
-                    <div className={activeItem === item.path ? 'text-blue-600 dark:text-blue-400' : 'text-gray-500 dark:text-gray-400'}>
-                      {item.icon}
-                    </div>
-                  </div>
-                  <span>{item.label}</span>
-                  {activeItem === item.path && (
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-blue-500 rounded-r-full"></div>
-                  )}
+      <button className="portal-brand" onClick={() => navigate('dashboard')}>
+        <BrandLogo className="h-14" />
+        <span>STCT Group<small>Consumer Portal</small></span>
+      </button>
+      <nav aria-label="User dashboard" className="portal-menu">
+        {groups.map(group => (
+          <div key={group.title}>
+            <h2>{group.title}</h2>
+            {group.items.map(id => {
+              const { label, icon: Icon } = pages[id];
+              const active = current === id || (current === 'changelog' && id === 'help');
+              return (
+                <button key={id} aria-current={active ? 'page' : undefined} onClick={() => navigate(id)}>
+                  <Icon size={19} />{label}
                 </button>
-              ))}
-            </nav>
+              );
+            })}
           </div>
-
-          <div className="p-3 mt-1 border-t border-gray-100 dark:border-gray-700">
-            <button
-              onClick={onLogout}
-              className="flex items-center w-full px-3 py-2 text-gray-700 dark:text-gray-200 rounded-lg text-sm bg-gradient-to-r from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20 hover:from-red-100 hover:to-red-200 dark:hover:from-red-900/30 dark:hover:to-red-800/30 transition-all duration-200 group shadow-sm hover:shadow"
-            >
-              <div className="p-1.5 rounded-md bg-red-100 dark:bg-red-900/30 mr-2 group-hover:scale-110 transition-transform duration-200">
-                <LogOut size={16} className="text-red-600 dark:text-red-400" />
-              </div>
-              <span className="font-medium">Logout</span>
-            </button>
-          </div>
-        </div>
+        ))}
+      </nav>
+      <div className="portal-signout">
+        <button onClick={onLogout}><LogOut size={18} /> Sign out</button>
       </div>
     </>
+  );
+}
+
+export default function Sidebar(props: NavProps) {
+  const more = useRef<HTMLDialogElement>(null);
+  const open = (id: Destination) => {
+    more.current?.close();
+    props.navigate(id);
+  };
+  return (
+    <>
+      <aside className="portal-sidebar"><Menu {...props} /></aside>
+      <nav aria-label="Mobile navigation" className="portal-dock">
+        {dock.map(([id, label]) => {
+          const Icon = pages[id].icon;
+          return (
+            <button key={id} aria-current={props.current === id ? 'page' : undefined} onClick={() => open(id)}>
+              <Icon size={21} />{label}
+            </button>
+          );
+        })}
+        <button onClick={() => more.current?.showModal()} aria-haspopup="dialog"
+          aria-current={dock.some(([id]) => id === props.current) ? undefined : 'page'}>
+          <MoreHorizontal size={21} />More
+        </button>
+      </nav>
+      <dialog className="portal-dialog portal-more" ref={more} aria-label="More options"
+        onClick={e => { if (e.target === e.currentTarget) more.current?.close(); }}>
+        <div className="relative">
+          <button className="portal-icon absolute top-5 right-5" aria-label="Close menu" onClick={() => more.current?.close()}><X size={18} /></button>
+          <Menu {...props} navigate={open} />
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+const destinations = [
+  ...groups.flatMap(({ items }) => items.map(id => ({ id, ...pages[id] }))),
+  ...actions.map(({ id, icon, label }) => ({
+    id, icon, label: id === 'indigent' ? 'Apply for indigent relief' : id === 'arrangement' ? 'Make a payment arrangement' : label,
+  })),
+];
+
+export function DashboardHeader({ current, name, date, greeting, navigate }: {
+  current: Page; name: string; date: string; greeting: string; navigate: Navigate;
+}) {
+  const { isDarkMode, toggleTheme } = useTheme();
+  const [term, setTerm] = useState('');
+  const search = useRef<HTMLDialogElement>(null);
+  const initials = name.split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+  const themeLabel = isDarkMode ? 'Light mode' : 'Dark mode';
+  const results = destinations.filter(({ label }) => label.toLowerCase().includes(term.trim().toLowerCase()));
+  function choose(id: Destination) {
+    search.current?.close();
+    navigate(id);
+  }
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && !document.querySelector('dialog[open]')) {
+        event.preventDefault();
+        search.current?.showModal();
+      }
+    }
+    window.addEventListener('keydown', shortcut);
+    return () => window.removeEventListener('keydown', shortcut);
+  }, []);
+
+  return (
+    <header className="portal-header">
+      <div className="min-w-0">
+        {current === 'dashboard' ? (
+          <>
+            <p className="portal-date">{date}</p>
+            <div className="portal-compact-brand"><BrandLogo className="h-10" />STCT Group</div>
+          </>
+        ) : (
+          <button className="portal-back" onClick={() => navigate('dashboard')}>Dashboard <ChevronRight size={14} /></button>
+        )}
+        <h1>{current === 'dashboard' ? greeting : pages[current].label}</h1>
+      </div>
+      <div className="portal-tools">
+        <button className="portal-icon" title="Search dashboard (⌘/Ctrl K)" aria-label="Search dashboard"
+          onClick={() => search.current?.showModal()}><Search size={19} /></button>
+        <button className="portal-icon" title={themeLabel} aria-label={themeLabel} onClick={toggleTheme}>
+          {isDarkMode ? <Sun size={19} /> : <Moon size={19} />}
+        </button>
+        <button className="portal-avatar" title={name} aria-label="Open my account" onClick={() => navigate('account')}>
+          {initials || <UserRound size={19} />}
+        </button>
+      </div>
+      <dialog ref={search} className="portal-dialog portal-search" aria-label="Search dashboard"
+        onClose={() => setTerm('')} onClick={e => { if (e.target === e.currentTarget) search.current?.close(); }}>
+        <div className="flex items-center gap-3 px-5 py-3">
+          <Search size={20} />
+          <input type="search" aria-label="Find an action" placeholder="Find a page or action" value={term}
+            onChange={e => setTerm(e.target.value)}
+            onKeyDown={e => { if (e.key === 'Enter' && results.length) choose(results[0].id); }} />
+          <button className="portal-icon" aria-label="Close search" onClick={() => search.current?.close()}><X size={17} /></button>
+        </div>
+        <div className="portal-results">
+          {results.map(({ id, icon: Icon, label }) => (
+            <button key={label} onClick={() => choose(id)}><Icon size={18} />{label}<ChevronRight className="ml-auto" size={16} /></button>
+          ))}
+          {!results.length && <p className="p-5 text-center">No matching pages or actions</p>}
+        </div>
+      </dialog>
+    </header>
   );
 }

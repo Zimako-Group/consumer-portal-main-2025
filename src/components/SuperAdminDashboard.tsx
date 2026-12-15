@@ -506,7 +506,7 @@ export default function SuperAdminDashboard({ onLogout }: { onLogout: () => void
                         value="Rofhiwa Mudau"
                         icon={<MessageCircle className="w-5 h-5 text-blue-400" />}
                         metric="Super Admin"
-                        description="Need assistance? Click here to chat with Zimako AI"
+                        description="Need assistance? Click here to chat with the STCT Group assistant"
                         onClick={() => setIsChatOpen(true)}
                         bgGradient="linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(126, 34, 206, 0.2))"
                         bgImage={jellyfishBg}

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import AuthModal from './AuthModal';
-import defaultHero from '../assets/hero.jpeg';
+import defaultHero from '../assets/architecture.jpg';
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -13,19 +13,17 @@ const slides = [
   {
     id: 1,
     image: defaultHero,
-    fallbackImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1470&auto=format&fit=crop',
-    alt: 'Municipal Building',
+    alt: 'Glass office towers viewed from below',
     content: {
-      title: 'Welcome To',
-      highlight: 'Mohokare Consumer Portal',
-      subtitle: 'A Performance Driven Municipality That Responds To Community Needs',
+      title: 'Consumer',
+      highlight: 'Portal',
+      subtitle: 'View statements, submit meter readings and manage your municipal account in one place.',
       showDefaultButtons: true
     }
   },
   {
     id: 2,
     image: 'https://images.unsplash.com/photo-1524813686514-a57563d77965?q=80&w=1632&auto=format&fit=crop',
-    fallbackImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1470&auto=format&fit=crop',
     alt: 'Community Service',
     content: {
       title: 'Exciting News!',
@@ -36,7 +34,6 @@ const slides = [
   {
     id: 3,
     image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1470&auto=format&fit=crop',
-    fallbackImage: 'https://images.unsplash.com/photo-1524813686514-a57563d77965?q=80&w=1632&auto=format&fit=crop',
     alt: 'Modern Infrastructure',
     content: {
       title: 'Did you know?',
@@ -47,7 +44,6 @@ const slides = [
   {
     id: 4,
     image: 'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    fallbackImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1470&auto=format&fit=crop',
     alt: 'Water Service',
     content: {
       title: 'Did you know?',
@@ -58,7 +54,6 @@ const slides = [
   {
     id: 5,
     image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1469&auto=format&fit=crop',
-    fallbackImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1470&auto=format&fit=crop',
     alt: 'Community Development',
     content: {
       title: 'Did you know?',
@@ -105,9 +100,9 @@ export default function Hero({ onLoginSuccess, onNewUserSignup }: HeroProps) {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen overflow-hidden">
+    <section id="hero" className="relative flex items-center min-h-[100svh] pt-20 bg-brand-navy overflow-hidden">
       {/* Slider Background */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-x-0 top-20 bottom-0">
         {slides.map((slide, index) => (
           <motion.div
             key={slide.id}
@@ -119,24 +114,27 @@ export default function Hero({ onLoginSuccess, onNewUserSignup }: HeroProps) {
             transition={{ duration: 0.8 }}
             className="absolute inset-0"
           >
-            <div className="absolute inset-0 bg-black/40 z-10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#101828]/95 via-[#101828]/70 to-[#101828]/60 md:to-[#101828]/20 z-10" />
             <img
-              src={imageLoadErrors[slide.id] ? slide.fallbackImage : slide.image}
+              src={imageLoadErrors[slide.id] ? defaultHero : slide.image}
               alt={slide.alt}
               className="w-full h-full object-cover transform transition-transform duration-10000 scale-100"
               style={{ 
                 transform: currentSlide === index ? 'scale(1.1)' : 'scale(1)',
                 transition: 'transform 10s linear'
               }}
-              onError={() => handleImageError(slide.id)}
+              onError={slide.image === defaultHero ? undefined : () => handleImageError(slide.id)}
             />
           </motion.div>
         ))}
       </div>
 
       {/* Content */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 md:pt-32 pb-8 sm:pb-12 md:pb-20">
-        <div className="text-center">
+      <div className="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-12 pb-24">
+        <div className="max-w-xl">
+          <div className="flex items-center gap-4 text-brand-300 font-semibold text-sm tracking-[0.2em] uppercase mb-5">
+            <span className="w-12 h-0.5 bg-brand-gold" /> STCT Group
+          </div>
           {slides.map((slide, index) => (
             <div
               key={slide.id}
@@ -149,10 +147,10 @@ export default function Hero({ onLoginSuccess, onNewUserSignup }: HeroProps) {
                 animate="animate"
                 variants={fadeIn}
               >
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 sm:mb-6 leading-tight">
+                <h1 className="text-[clamp(2.75rem,12vw,4.5rem)] sm:text-7xl lg:text-8xl font-bold tracking-tight text-white mb-6 leading-none">
                   {slide.content.title}
                   {slide.content.highlight && (
-                    <span className="text-orange-400 block mt-1">
+                    <span className="text-brand-300 block">
                       {slide.content.highlight}
                     </span>
                   )}
@@ -160,7 +158,7 @@ export default function Hero({ onLoginSuccess, onNewUserSignup }: HeroProps) {
               </motion.div>
 
               <motion.p
-                className="text-lg sm:text-xl text-gray-200 mb-6 sm:mb-8 max-w-3xl mx-auto px-4 sm:px-0"
+                className="text-lg sm:text-xl leading-relaxed sm:leading-relaxed text-gray-100 mb-8 max-w-lg"
                 initial="initial"
                 animate="animate"
                 variants={fadeIn}
@@ -170,7 +168,7 @@ export default function Hero({ onLoginSuccess, onNewUserSignup }: HeroProps) {
               </motion.p>
 
               <motion.div
-                className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6"
+                className="flex flex-wrap items-center gap-3 sm:gap-5 text-sm sm:text-base"
                 initial="initial"
                 animate="animate"
                 variants={fadeIn}
@@ -180,12 +178,12 @@ export default function Hero({ onLoginSuccess, onNewUserSignup }: HeroProps) {
                   <>
                     <button
                       onClick={() => setIsAuthModalOpen(true)}
-                      className="px-8 py-3 bg-orange-600 text-white rounded-full font-semibold hover:bg-orange-700 transition-all hover:scale-105 flex items-center gap-2 shadow-lg"
+                      className="px-4 sm:px-7 py-3 bg-brand-300 text-brand-navy rounded-full font-semibold hover:bg-brand-200 transition-all hover:scale-105 flex items-center gap-2 shadow-lg"
                     >
                       Get Started <ArrowRight className="w-5 h-5" />
                     </button>
                     <button 
-                      className="px-8 py-3 bg-white text-orange-600 rounded-full font-semibold hover:bg-gray-100 transition-all hover:scale-105 shadow-lg"
+                      className="px-4 sm:px-7 py-3 border border-white/60 text-white rounded-full font-semibold hover:bg-white/10 transition-all hover:scale-105 shadow-lg"
                       onClick={() => {
                         const featuresSection = document.getElementById('features');
                         if (featuresSection) {
@@ -200,7 +198,7 @@ export default function Hero({ onLoginSuccess, onNewUserSignup }: HeroProps) {
                 {slide.content.showStatementButton && (
                   <button
                     onClick={() => setIsAuthModalOpen(true)}
-                    className="px-8 py-3 bg-orange-600 text-white rounded-full font-semibold hover:bg-orange-700 transition-all hover:scale-105 flex items-center gap-2 group shadow-lg"
+                    className="px-4 sm:px-7 py-3 bg-brand-300 text-brand-navy rounded-full font-semibold hover:bg-brand-200 transition-all hover:scale-105 flex items-center gap-2 group shadow-lg"
                   >
                     View Your Statement
                     <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" />
@@ -209,7 +207,7 @@ export default function Hero({ onLoginSuccess, onNewUserSignup }: HeroProps) {
                 {slide.content.showMeterButton && (
                   <button
                     onClick={() => setIsAuthModalOpen(true)}
-                    className="px-8 py-3 bg-orange-600 text-white rounded-full font-semibold hover:bg-orange-700 transition-all hover:scale-105 flex items-center gap-2 group shadow-lg"
+                    className="px-4 sm:px-7 py-3 bg-brand-300 text-brand-navy rounded-full font-semibold hover:bg-brand-200 transition-all hover:scale-105 flex items-center gap-2 group shadow-lg"
                   >
                     Submit Meter Readings
                     <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" />
@@ -218,7 +216,7 @@ export default function Hero({ onLoginSuccess, onNewUserSignup }: HeroProps) {
                 {slide.content.showPaymentButton && (
                   <button
                     onClick={() => setIsAuthModalOpen(true)}
-                    className="px-8 py-3 bg-orange-600 text-white rounded-full font-semibold hover:bg-orange-700 transition-all hover:scale-105 flex items-center gap-2 group shadow-lg"
+                    className="px-4 sm:px-7 py-3 bg-brand-300 text-brand-navy rounded-full font-semibold hover:bg-brand-200 transition-all hover:scale-105 flex items-center gap-2 group shadow-lg"
                   >
                     Make Payment Arrangement
                     <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" />
@@ -227,7 +225,7 @@ export default function Hero({ onLoginSuccess, onNewUserSignup }: HeroProps) {
                 {slide.content.showQueryButton && (
                   <button
                     onClick={() => setIsAuthModalOpen(true)}
-                    className="px-8 py-3 bg-orange-600 text-white rounded-full font-semibold hover:bg-orange-700 transition-all hover:scale-105 flex items-center gap-2 group shadow-lg"
+                    className="px-4 sm:px-7 py-3 bg-brand-300 text-brand-navy rounded-full font-semibold hover:bg-brand-200 transition-all hover:scale-105 flex items-center gap-2 group shadow-lg"
                   >
                     Submit Queries
                     <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" />
@@ -247,7 +245,7 @@ export default function Hero({ onLoginSuccess, onNewUserSignup }: HeroProps) {
             onClick={() => handleSlideChange(index)}
             className={`w-3 h-3 rounded-full transition-all ${
               currentSlide === index
-                ? 'bg-orange-500 w-6'
+                ? 'bg-brand-300 w-6'
                 : 'bg-white/50 hover:bg-white/80'
             }`}
             aria-label={`Go to slide ${index + 1}`}

@@ -253,16 +253,16 @@ https://consumerportal.co.za/statement
 Thank you for your prompt attention to this matter.
 
 Best regards,
-The Zimako Team`
+The STCT Group Team`
     },
     custom: {
-      subject: 'Important Notice from Zimako',
+      subject: 'Important Notice from STCT Group',
       content: `Dear {{customerName}},
 
 [Your custom message here]
 
 Best regards,
-The Zimako Team`
+The STCT Group Team`
     }
   };
 

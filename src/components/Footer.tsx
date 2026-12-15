@@ -1,7 +1,8 @@
+import BrandLogo from './BrandLogo';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Facebook, Twitter, Instagram, Mail, Phone, MapPin, ChevronRight, Shield } from 'lucide-react';
+import { Facebook, Mail, Phone, MapPin, ChevronRight } from 'lucide-react';
 
 const quickLinks = [
   { name: 'Home', path: '/' },
@@ -39,18 +40,18 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-gray-300">
+    <footer className="relative bg-brand-navy text-gray-300">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Section */}
           <div className="space-y-6">
-            <div className="flex items-center space-x-2">
-              <Shield className="w-8 h-8 text-orange-500" />
-              <span className="text-2xl font-bold text-white">Mohokare</span>
+            <div className="flex items-center gap-4">
+              <BrandLogo className="h-20" />
+              <span className="text-xl font-semibold text-white">Consumer Portal</span>
             </div>
-            <p className="text-gray-400 leading-relaxed">
-              Empowering our community through efficient, transparent, and accessible municipal services.
+            <p className="text-gray-300 leading-relaxed">
+              Manage your municipal account, submit meter readings and view statements with STCT Group.
             </p>
             <div className="flex space-x-4">
               {socialLinks.map((social, index) => (
@@ -59,7 +60,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-gray-800 hover:bg-orange-500 transition-colors"
+                  className="p-2 rounded-full bg-gray-800 hover:bg-brand-500 transition-colors"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                 >
@@ -79,10 +80,10 @@ export default function Footer() {
                   whileHover={{ x: 5 }}
                   className="flex items-center space-x-2"
                 >
-                  <ChevronRight className="w-4 h-4 text-orange-500" />
+                  <ChevronRight className="w-4 h-4 text-brand-gold" />
                   <Link
                     to={link.path}
-                    className="hover:text-orange-500 transition-colors"
+                    className="hover:text-brand-gold transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -101,8 +102,8 @@ export default function Footer() {
                   whileHover={{ x: 5 }}
                   className="flex items-center space-x-2"
                 >
-                  <ChevronRight className="w-4 h-4 text-orange-500" />
-                  <span className="hover:text-orange-500 transition-colors cursor-pointer">
+                  <ChevronRight className="w-4 h-4 text-brand-gold" />
+                  <span className="hover:text-brand-gold transition-colors cursor-pointer">
                     {service}
                   </span>
                 </motion.li>
@@ -112,7 +113,7 @@ export default function Footer() {
 
           {/* Contact Information */}
           <div>
-            <h3 className="text-lg font-semibold text-white mb-6">Contact Us</h3>
+            <h3 className="text-lg font-semibold text-white mb-6">Municipal Contacts</h3>
             <ul className="space-y-4">
               {contactInfo.map((contact, index) => (
                 <motion.li
@@ -120,10 +121,10 @@ export default function Footer() {
                   whileHover={{ x: 5 }}
                   className="flex items-start space-x-3"
                 >
-                  <contact.icon className="w-5 h-5 text-orange-500 mt-1" />
+                  <contact.icon className="w-5 h-5 text-brand-gold mt-1" />
                   <a
                     href={contact.href}
-                    className="hover:text-orange-500 transition-colors"
+                    className="hover:text-brand-gold transition-colors"
                   >
                     {contact.text}
                   </a>
@@ -146,7 +147,7 @@ export default function Footer() {
                 >
                   <Link
                     to={link.path}
-                    className="text-sm hover:text-orange-500 transition-colors"
+                    className="text-sm hover:text-brand-gold transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -154,7 +155,7 @@ export default function Footer() {
               ))}
             </div>
             <p className="text-sm text-gray-500">
-              {currentYear} Mohokare Local Municipality. All rights reserved.
+              © {currentYear} STCT Group. All rights reserved.
             </p>
           </div>
         </div>

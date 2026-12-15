@@ -1,9 +1,9 @@
 import { jsPDF } from 'jspdf';
-import 'jspdf-autotable';
+import { applyPlugin } from 'jspdf-autotable';
 import { format } from 'date-fns';
 import { db } from '../firebase/config';
 import { doc, getDoc } from 'firebase/firestore';
-import logoImage from '../assets/mohokare-logo.png';
+import logoImage from '../assets/stct-group.png';
 import absaLogo from '../assets/bank-logos/absa-logo.png';
 import fnbLogo from '../assets/bank-logos/fnb-logo.png';
 import nedbankLogo from '../assets/bank-logos/nedbank-logo.png';
@@ -19,6 +19,8 @@ import { getBalanceReportForCustomer } from '../services/balanceReportService';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import PaymentGateway from './PaymentGateway';
+
+applyPlugin(jsPDF);
 
 // Extend jsPDF type to include autoTable
 declare module 'jspdf' {
@@ -325,7 +327,7 @@ class StatementGenerator extends React.Component<{}, StatementGeneratorState> {
     try {
       // Preload all logos in parallel
       const logoPromises = [
-        preloadImage(logoImage).then(data => { preloadedLogos.municipal = data; }),
+        preloadImage(logoImage).then(data => { preloadedLogos.brand = data; }),
         preloadImage(absaLogo).then(data => { preloadedLogos.absa = data; }),
         preloadImage(fnbLogo).then(data => { preloadedLogos.fnb = data; }),
         preloadImage(nedbankLogo).then(data => { preloadedLogos.nedbank = data; }),
@@ -368,8 +370,7 @@ class StatementGenerator extends React.Component<{}, StatementGeneratorState> {
       // Fetch customer details
       const customerData = await this.fetchCustomerDetails(input);
       if (!customerData) {
-        console.error('Failed to fetch customer details');
-        return;
+        throw new Error('Account details are unavailable for statement generation');
       }
 
       // Create new jsPDF instance
@@ -377,6 +378,7 @@ class StatementGenerator extends React.Component<{}, StatementGeneratorState> {
         orientation: 'portrait',
         unit: 'mm',
         format: 'a4',
+        compress: true,
       });
 
       // Set page margins and content area with increased spacing
@@ -404,95 +406,20 @@ class StatementGenerator extends React.Component<{}, StatementGeneratorState> {
         'S'
       );
 
-      // Add logo and header - adjusted to be inside new border with improved size and positioning
-      const municipalLogoHeight = 25;
-      const municipalLogoWidth = 50;
-      const municipalLogoX = margin.left - 8; // Moved left by 8mm
-      const municipalLogoY = margin.top - 8; // Moved up further by 3mm (from -5 to -8)
-
-      // Add municipal logo with production-safe error handling
+      // Fit the portal logo above the rule without stretching the letterhead artwork.
+      const logoX = margin.left - 6;
+      const logoY = margin.top - 8;
+      const logoHeight = 23;
       try {
-        // Use preloaded image if available, otherwise try direct approach
-        let imageSource = preloadedLogos.municipal || logoImage;
-        
-        // Try direct image addition first
-        doc.addImage({
-          imageData: imageSource,
-          format: 'PNG',  // Changed from JPEG to PNG for consistency
-          x: municipalLogoX,
-          y: municipalLogoY,
-          width: municipalLogoWidth,
-          height: municipalLogoHeight,
-          compression: 'MEDIUM',
-          alias: 'municipal-logo'
-        });
+        const image = preloadedLogos.brand || logoImage;
+        const { width, height } = doc.getImageProperties(image);
+        doc.addImage(image, 'PNG', logoX, logoY, logoHeight * width / height, logoHeight, 'portal-logo', 'MEDIUM');
       } catch (error) {
-        console.warn('First attempt to add municipal logo failed:', error);
-        try {
-          // Second attempt: Try with explicit base64 handling
-          // Create an Image element to load the image
-          const img = new Image();
-          img.crossOrigin = 'Anonymous'; // Handle CORS issues
-          
-          // Convert the image to a data URL using a canvas
-          const canvas = document.createElement('canvas');
-          const ctx = canvas.getContext('2d');
-          
-          // Set image source to logoImage (which might be a URL or object)
-          if (typeof logoImage === 'object' && logoImage !== null && 'default' in logoImage) {
-            img.src = (logoImage as any).default;
-          } else {
-            img.src = logoImage as string;
-          }
-          
-          // Wait for image to load and then convert to data URL
-          img.onload = () => {
-            canvas.width = img.width;
-            canvas.height = img.height;
-            ctx?.drawImage(img, 0, 0);
-            const dataUrl = canvas.toDataURL('image/png');
-            
-            try {
-              // Now add the image using the data URL
-              doc.addImage({
-                imageData: dataUrl,
-                format: 'PNG',
-                x: municipalLogoX,
-                y: municipalLogoY,
-                width: municipalLogoWidth,
-                height: municipalLogoHeight,
-                compression: 'MEDIUM',
-                alias: 'municipal-logo'
-              });
-            } catch (thirdError) {
-              console.warn('Third attempt to add municipal logo failed:', thirdError);
-              // Final fallback - text placeholder
-              createMunicipalLogoPlaceholder();
-            }
-          };
-          
-          // Handle image loading errors
-          img.onerror = () => {
-            console.warn('Municipal image loading failed');
-            createMunicipalLogoPlaceholder();
-          };
-        } catch (secondError) {
-          console.warn('Second attempt to add municipal logo failed:', secondError);
-          createMunicipalLogoPlaceholder();
-        }
-      }
-      
-      // Helper function to create a placeholder for failed municipal logo loading
-      function createMunicipalLogoPlaceholder() {
-        // Draw a styled placeholder as last resort
-        doc.setDrawColor(0, 123, 255); // Blue border
-        doc.setFillColor(240, 248, 255); // Light blue background
-        doc.rect(municipalLogoX, municipalLogoY, municipalLogoWidth, municipalLogoHeight, 'FD');
+        console.warn('Unable to load the portal logo:', error);
         doc.setFontSize(12);
-        doc.setTextColor(0, 123, 255);
-        doc.text('MOHOKARE', municipalLogoX + (municipalLogoWidth/2), municipalLogoY + (municipalLogoHeight/2), { align: 'center' });
+        doc.text('STCT Group', logoX, logoY + logoHeight / 2);
       }
-      
+
       // Municipality details - adjusted right position
       doc.setFontSize(10);
       doc.setFont('helvetica', 'normal');

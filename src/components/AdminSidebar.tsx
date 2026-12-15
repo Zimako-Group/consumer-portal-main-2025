@@ -1,3 +1,4 @@
+import BrandLogo from './BrandLogo';
 import React, { useState } from 'react';
 import {
   LayoutDashboard,
@@ -14,7 +15,6 @@ import {
   MessageCircle
 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
-import sidebarLogo from '../assets/sidebar-logo.png';
 
 interface SidebarItem {
   name: string;
@@ -65,11 +65,10 @@ function AdminSidebar({ onNavigate, currentView, onLogout, userName }: AdminSide
         }`}
       >
         <div className="p-4 border-b dark:border-dark-border flex items-center justify-between">
-        <img
-                src={sidebarLogo}
-                alt="Mohokare Municipality"
-                className="h-12 w-auto object-contain"
-                />
+          <div className="flex items-center gap-3 pl-12 lg:pl-0">
+            <BrandLogo />
+            <span className="font-semibold text-brand-navy dark:text-white">Admin<br />Portal</span>
+          </div>
           <ThemeToggle isDark={isDarkTheme} onToggle={toggleTheme} />
         </div>
 

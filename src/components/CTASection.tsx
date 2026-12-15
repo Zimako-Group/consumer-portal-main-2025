@@ -24,7 +24,7 @@ export default function CTASection() {
   return (
     <section className="relative py-24 overflow-hidden">
       {/* Background with gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-orange-600 to-orange-500">
+      <div className="absolute inset-0 bg-gradient-to-br from-brand-600 to-brand-500">
         <div className="absolute inset-0 bg-grid-pattern opacity-10" />
         
         {/* Decorative circles */}
@@ -56,7 +56,7 @@ export default function CTASection() {
 
               {/* Description */}
               <p className="text-xl text-white/90 leading-relaxed mb-8">
-                Switch to the Mohokare Consumer Portal and manage your account with ease and confidence.
+                Switch to the STCT Group Consumer Portal and manage your account with ease and confidence.
               </p>
 
               {/* CTA Button */}
@@ -64,7 +64,7 @@ export default function CTASection() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleRegisterClick}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-orange-600 rounded-full font-semibold hover:bg-orange-50 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-orange-600 shadow-lg shadow-black/25 group"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-brand-600 rounded-full font-semibold hover:bg-brand-50 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-600 shadow-lg shadow-black/25 group"
               >
                 Register Now
                 <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" />

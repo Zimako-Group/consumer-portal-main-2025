@@ -206,7 +206,7 @@ const WhatsAppSetupGuide: React.FC = () => {
       
       <div className="mb-6">
         <p className="text-sm mb-4">
-          Follow these steps to set up the WhatsApp Business API integration for your Mohokare Consumer Portal.
+          Follow these steps to set up the WhatsApp Business API integration for your STCT Group Consumer Portal.
           This guide will walk you through the process from creating a Meta Developer account to testing your integration.
         </p>
         

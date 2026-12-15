@@ -55,7 +55,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 py-24">
+    <div id="contact" className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
         <div className="text-center mb-16">
@@ -64,7 +64,7 @@ export default function Contact() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold bg-orange-100 text-orange-600">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold bg-brand-100 text-brand-600">
               <Mail className="w-4 h-4" />
               Get in Touch
             </span>
@@ -99,8 +99,8 @@ export default function Contact() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow"
             >
-              <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-6">
-                <info.icon className="w-6 h-6 text-orange-600" />
+              <div className="w-12 h-12 bg-brand-100 rounded-lg flex items-center justify-center mb-6">
+                <info.icon className="w-6 h-6 text-brand-600" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">{info.title}</h3>
               <p className="text-gray-600 mb-1">{info.details}</p>
@@ -131,7 +131,7 @@ export default function Contact() {
                       id="firstName"
                       name="firstName"
                       required
-                      className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-colors"
                       placeholder="John"
                     />
                   </div>
@@ -145,7 +145,7 @@ export default function Contact() {
                       id="lastName"
                       name="lastName"
                       required
-                      className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors"
+                      className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-colors"
                       placeholder="Doe"
                     />
                   </div>
@@ -160,7 +160,7 @@ export default function Contact() {
                     id="email"
                     name="email"
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-colors"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -174,7 +174,7 @@ export default function Contact() {
                     id="subject"
                     name="subject"
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-colors"
                     placeholder="How can we help?"
                   />
                 </div>
@@ -188,7 +188,7 @@ export default function Contact() {
                     name="message"
                     required
                     rows={6}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-colors resize-none"
                     placeholder="Your message here..."
                   />
                 </div>
@@ -197,8 +197,8 @@ export default function Contact() {
                   type="submit"
                   disabled={isSubmitting}
                   className={`w-full py-4 px-6 rounded-lg text-white font-semibold flex items-center justify-center gap-2
-                    ${isSubmitting ? 'bg-orange-400 cursor-not-allowed' : 'bg-orange-500 hover:bg-orange-600'}
-                    transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2`}
+                    ${isSubmitting ? 'bg-brand-400 cursor-not-allowed' : 'bg-brand-500 hover:bg-brand-600'}
+                    transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2`}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >

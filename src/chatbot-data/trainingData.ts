@@ -44,10 +44,10 @@ export const trainingData = [
     ],
     responses: [
       "👋 Hello! How can I assist you today?",
-      "Hi there! Welcome to Mohokare Consumer Portal. What can I help you with?",
+      "Hi there! Welcome to STCT Group Consumer Portal. What can I help you with?",
       "Hello! I'm here to help with any questions about your account, billing, or services.",
       "Greetings! How may I be of assistance today?",
-      "Hi! I'm your Mohokare assistant. What brings you here today?",
+      "Hi! I'm your STCT Group assistant. What brings you here today?",
       "Welcome! How can I make your experience better today?"
     ]
   },

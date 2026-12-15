@@ -9,7 +9,7 @@ export default function QuerySection() {
   return (
     <section className="relative py-24 overflow-hidden bg-white">
       {/* Decorative Elements */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-orange-100/40 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-brand-100/40 via-transparent to-transparent" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative">
@@ -30,12 +30,12 @@ export default function QuerySection() {
                     className="w-full h-[500px] object-cover object-center"
                   />
                   {/* Overlay Gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-orange-600/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-brand-600/20 to-transparent" />
                 </div>
 
                 {/* Decorative Elements */}
-                <div className="absolute -top-6 -left-6 w-48 h-48 bg-orange-200 rounded-full opacity-20 blur-2xl" />
-                <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-orange-100 rounded-full opacity-20 blur-2xl" />
+                <div className="absolute -top-6 -left-6 w-48 h-48 bg-brand-200 rounded-full opacity-20 blur-2xl" />
+                <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-brand-100 rounded-full opacity-20 blur-2xl" />
 
                 {/* Floating Card Effect */}
                 <div className="absolute -right-8 bottom-12 bg-white rounded-xl p-4 shadow-xl transform rotate-3">
@@ -57,7 +57,7 @@ export default function QuerySection() {
               >
                 {/* Section Label */}
                 <div className="inline-block mb-4">
-                  <span className="px-4 py-1.5 rounded-full text-lg font-semibold bg-orange-100 text-orange-600 flex items-center gap-2">
+                  <span className="px-4 py-1.5 rounded-full text-lg font-semibold bg-brand-100 text-brand-600 flex items-center gap-2">
                     <MessageSquare className="w-4 h-4" />
                     Customer Support
                   </span>
@@ -78,7 +78,7 @@ export default function QuerySection() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setIsAuthModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-orange-600 text-white rounded-full font-semibold hover:bg-orange-700 transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 group shadow-lg shadow-orange-500/25"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-brand-600 text-white rounded-full font-semibold hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 group shadow-lg shadow-brand-500/25"
                 >
                   Submit your query
                   <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" />
@@ -86,12 +86,12 @@ export default function QuerySection() {
 
                 {/* Additional Info */}
                 <div className="mt-8 grid grid-cols-2 gap-4">
-                  <div className="bg-orange-50 rounded-lg p-4">
-                    <div className="text-2xl font-bold text-orange-600 mb-1">24/7</div>
+                  <div className="bg-brand-50 rounded-lg p-4">
+                    <div className="text-2xl font-bold text-brand-600 mb-1">24/7</div>
                     <div className="text-sm text-gray-600">Portal Access</div>
                   </div>
-                  <div className="bg-orange-50 rounded-lg p-4">
-                    <div className="text-2xl font-bold text-orange-600 mb-1">1-2 Days</div>
+                  <div className="bg-brand-50 rounded-lg p-4">
+                    <div className="text-2xl font-bold text-brand-600 mb-1">1-2 Days</div>
                     <div className="text-sm text-gray-600">Response Time</div>
                   </div>
                 </div>

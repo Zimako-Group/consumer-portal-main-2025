@@ -78,7 +78,7 @@ export default function FAQ() {
   })).filter(category => category.questions.length > 0);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 py-24">
+    <div id="faq" className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
         <div className="text-center mb-16">
@@ -87,7 +87,7 @@ export default function FAQ() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold bg-orange-100 text-orange-600">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold bg-brand-100 text-brand-600">
               <HelpCircle className="w-4 h-4" />
               Help Center
             </span>
@@ -108,7 +108,7 @@ export default function FAQ() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-4 text-xl text-gray-600"
           >
-            Everything you need to know about the Mohokare Consumer Portal
+            Everything you need to know about the STCT Group Consumer Portal
           </motion.p>
 
           {/* Search Bar */}
@@ -125,7 +125,7 @@ export default function FAQ() {
                 placeholder="Search your question..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent shadow-sm"
+                className="w-full pl-12 pr-4 py-4 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent shadow-sm"
               />
             </div>
           </motion.div>
@@ -141,7 +141,7 @@ export default function FAQ() {
               transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
               className="bg-white rounded-2xl shadow-xl overflow-hidden"
             >
-              <div className="px-6 py-4 bg-orange-50">
+              <div className="px-6 py-4 bg-brand-50">
                 <h2 className="text-xl font-semibold text-gray-900">{category.category}</h2>
               </div>
               
@@ -196,7 +196,7 @@ export default function FAQ() {
         >
           <p className="text-gray-600">
             Can't find what you're looking for?{' '}
-            <a href="/contact" className="text-orange-600 font-semibold hover:text-orange-700">
+            <a href="/contact" className="text-brand-600 font-semibold hover:text-brand-700">
               Contact our support team
             </a>
           </p>

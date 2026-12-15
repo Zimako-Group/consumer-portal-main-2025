@@ -1,3 +1,4 @@
+import BrandLogo from './BrandLogo';
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { signIn, signUp, sendPasswordResetEmail } from '../services/authService';
@@ -28,8 +29,8 @@ interface FormErrors {
 }
 
 const WelcomeMessage = () => (
-  <div className="bg-theme/10 p-6 rounded-lg">
-    <h3 className="text-xl font-bold text-theme mb-4">Welcome to Mohokare Municipality</h3>
+  <div className="bg-brand-50 p-6 rounded-lg">
+    <h3 className="text-xl font-bold text-brand-navy mb-4">Welcome to the STCT Group Consumer Portal</h3>
     <p className="text-gray-800 mb-4">Access your municipal services with ease:</p>
     <ul className="space-y-2 text-gray-700">
       <li>✓ Check your municipal statement</li>
@@ -225,10 +226,11 @@ export default function AuthModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-black bg-opacity-50 z-[60] flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-y-auto">
-        <div className="flex justify-end p-4">
-          <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
+        <div className="flex items-center justify-between px-8 pt-4">
+          <BrandLogo />
+          <button aria-label="Close" onClick={onClose} className="text-gray-500 hover:text-gray-700">
             <X size={24} />
           </button>
         </div>
@@ -271,14 +273,14 @@ export default function AuthModal({
                     <button
                       type="button"
                       onClick={() => setView('forgot-password')}
-                      className="text-theme hover:opacity-90 text-sm"
+                      className="text-brand-navy font-semibold hover:opacity-90 text-sm"
                     >
                       Forgot Password?
                     </button>
                   </div>
                   <button
                     type="submit"
-                    className="w-full bg-theme text-white py-2 px-4 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
+                    className="w-full bg-brand-navy text-white py-2 px-4 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
                     disabled={isLoading}
                   >
                     {isLoading ? 'Logging in...' : 'Login'}
@@ -288,7 +290,7 @@ export default function AuthModal({
                     <button
                       type="button"
                       onClick={() => setView('signup')}
-                      className="text-theme hover:opacity-90"
+                      className="text-brand-navy font-semibold hover:opacity-90"
                     >
                       Sign up
                     </button>
@@ -420,7 +422,7 @@ export default function AuthModal({
 
                   <button
                     type="submit"
-                    className="w-full bg-theme text-white py-2 px-4 rounded-lg hover:opacity-90 transition-opacity mt-6"
+                    className="w-full bg-brand-navy text-white py-2 px-4 rounded-lg hover:opacity-90 transition-opacity mt-6"
                   >
                     Sign Up
                   </button>
@@ -430,7 +432,7 @@ export default function AuthModal({
                     <button
                       type="button"
                       onClick={() => setView('login')}
-                      className="text-theme hover:opacity-90"
+                      className="text-brand-navy font-semibold hover:opacity-90"
                     >
                       Login
                     </button>

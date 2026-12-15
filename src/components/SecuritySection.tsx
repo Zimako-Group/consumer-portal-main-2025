@@ -25,8 +25,8 @@ export default function SecuritySection() {
     <section className="relative py-24 overflow-hidden bg-gradient-to-b from-gray-50 to-white">
       {/* Background Elements */}
       <div className="absolute inset-0 bg-grid-pattern opacity-[0.03]" />
-      <div className="absolute -top-24 -right-24 w-96 h-96 bg-orange-100 rounded-full mix-blend-multiply filter blur-xl opacity-70" />
-      <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-orange-50 rounded-full mix-blend-multiply filter blur-xl opacity-70" />
+      <div className="absolute -top-24 -right-24 w-96 h-96 bg-brand-100 rounded-full mix-blend-multiply filter blur-xl opacity-70" />
+      <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-brand-50 rounded-full mix-blend-multiply filter blur-xl opacity-70" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
@@ -40,7 +40,7 @@ export default function SecuritySection() {
             >
               {/* Section Label */}
               <div className="inline-block mb-4">
-                <span className="px-4 py-1.5 rounded-full text-lg font-semibold bg-orange-100 text-orange-600 flex items-center gap-2">
+                <span className="px-4 py-1.5 rounded-full text-lg font-semibold bg-brand-100 text-brand-600 flex items-center gap-2">
                   <Shield className="w-4 h-4" />
                   Data Security
                 </span>
@@ -67,7 +67,7 @@ export default function SecuritySection() {
                     transition={{ delay: index * 0.2 }}
                     className="flex items-start gap-4 p-4 rounded-xl bg-white shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
                   >
-                    <div className="p-2 bg-orange-100 rounded-lg text-orange-600">
+                    <div className="p-2 bg-brand-100 rounded-lg text-brand-600">
                       {feature.icon}
                     </div>
                     <div>
@@ -93,7 +93,7 @@ export default function SecuritySection() {
           >
             <div className="relative">
               {/* Main Visual */}
-              <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-orange-600 to-orange-500 shadow-2xl p-8 aspect-square">
+              <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-600 to-brand-500 shadow-2xl p-8 aspect-square">
                 {/* Security Shield Animation */}
                 <motion.div
                   animate={{
@@ -132,8 +132,8 @@ export default function SecuritySection() {
               </div>
 
               {/* Decorative Elements */}
-              <div className="absolute -bottom-6 -right-6 w-64 h-64 bg-orange-200 rounded-full opacity-20 blur-2xl" />
-              <div className="absolute -top-6 -left-6 w-64 h-64 bg-orange-100 rounded-full opacity-20 blur-2xl" />
+              <div className="absolute -bottom-6 -right-6 w-64 h-64 bg-brand-200 rounded-full opacity-20 blur-2xl" />
+              <div className="absolute -top-6 -left-6 w-64 h-64 bg-brand-100 rounded-full opacity-20 blur-2xl" />
             </div>
           </motion.div>
         </div>
