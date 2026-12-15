@@ -188,7 +188,7 @@ export default function AdminSettings() {
 
   return (
     <div className="p-6">
-      <div className="max-w-7xl mx-auto">
+      <div className="w-full mx-auto">
         <div className="flex flex-col md:flex-row gap-6">
           {/* Settings Navigation */}
           <div className="w-full md:w-64 space-y-1">

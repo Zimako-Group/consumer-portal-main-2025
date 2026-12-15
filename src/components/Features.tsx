@@ -87,7 +87,7 @@ export default function Features({ onLoginSuccess }: FeaturesProps) {
       <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-brand-100 rounded-full filter blur-[100px] opacity-20 transform translate-x-1/3 -translate-y-1/3" />
       <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-brand-200 rounded-full filter blur-[100px] opacity-20 transform -translate-x-1/3 translate-y-1/3" />
       
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative w-full mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16">
         {/* Section Header */}
         <div className="text-center mb-8">
           <motion.h2 

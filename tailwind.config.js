@@ -10,6 +10,10 @@ export default {
     transparent: "transparent",
     current: "currentColor",
     extend: {
+      fontFamily: {
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"App Inter"', '"Segoe UI Variable Text"', 'system-ui', 'sans-serif'],
+        display: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"App Inter"', '"Segoe UI Variable Display"', 'system-ui', 'sans-serif'],
+      },
       keyframes: {
         shake: {
           '0%, 100%': { transform: 'rotate(0deg)' },

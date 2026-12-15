@@ -73,7 +73,7 @@ export default function Navbar({ onLoginSuccess, onNewUserSignup }: NavbarProps)
         animate={{ y: 0 }}
         className={`fixed w-full z-50 bg-white transition-shadow duration-300 ${isScrolled ? 'shadow-lg' : ''}`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16">
           <div className="flex justify-between items-center h-20">
             <Link
               to="/"

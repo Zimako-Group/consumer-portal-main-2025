@@ -18,7 +18,7 @@
 }
 .consumer-portal[data-view="payment"] .portal-header h1 {
   color: var(--pay-ink);
-  font-size: clamp(35px, 4.1vw, 53px);
+  font-size: clamp(31.5px, 3.69vw, 47.5px);
   letter-spacing: -.055em;
 }
 .consumer-portal[data-view="payment"] .portal-menu button[aria-current] {
@@ -87,14 +87,14 @@
   border: 1px solid #ffe3d24a;
 }
 .payment-balance h2 {
-  font-size: 14px;
+  font-size: 12.5px;
   color: #ffe0e4;
   font-weight: 550;
 }
 .payment-amount {
   max-width: 100%;
   margin: 4px 0 6px;
-  font-size: clamp(32px, 4.7vw, 68px);
+  font-size: clamp(29px, 4.23vw, 61px);
   font-weight: 660;
   line-height: 1.08;
   letter-spacing: -.062em;
@@ -107,7 +107,7 @@
   gap: 8px;
   min-height: 30px;
   color: #ffe3e4;
-  font-size: 13px;
+  font-size: 11.5px;
 }
 .payment-balance-actions {
   display: flex;
@@ -123,7 +123,7 @@
   gap: 8px;
   min-height: 42px;
   border-radius: 10px;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 640;
 }
 .payment-review {
@@ -144,7 +144,7 @@
   gap: 12px;
 }
 .payment-panel h2 {
-  font-size: clamp(18px, 2.1vw, 25px);
+  font-size: clamp(16px, 1.89vw, 22.5px);
   letter-spacing: -.036em;
   font-weight: 660;
   line-height: 1.2;
@@ -161,11 +161,11 @@
 .payment-account dl > div + div { border-top: 1px solid var(--pay-rule); }
 .payment-account dt, .payment-plan-figures dt, .payment-plan-estimate dt {
   color: var(--pay-muted);
-  font-size: 13px;
+  font-size: 11.5px;
 }
 .payment-account dd, .payment-plan-estimate dd {
   color: var(--pay-ink);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 620;
   overflow-wrap: anywhere;
   text-align: right;
@@ -173,10 +173,10 @@
 .payment-account dt span {
   display: block;
   margin-top: 3px;
-  font-size: 11px;
+  font-size: 10px;
 }
 .payment-account .payment-account-last dd {
-  font-size: clamp(16px, 1.8vw, 23px);
+  font-size: clamp(14.5px, 1.62vw, 20.5px);
   font-variant-numeric: tabular-nums;
 }
 .payment-arrangements {
@@ -186,7 +186,7 @@
 .payment-arrangements-header p {
   margin-top: 4px;
   color: var(--pay-muted);
-  font-size: 13px;
+  font-size: 11.5px;
 }
 .payment-new-plan {
   flex: 0 0 auto;
@@ -204,14 +204,14 @@
 }
 .payment-plan-card-title h3, .payment-plan-form h3 {
   color: var(--pay-ink);
-  font-size: 16px;
+  font-size: 14.5px;
   font-weight: 670;
   line-height: 1.2;
 }
 .payment-plan-card-title p {
   margin-top: 3px;
   color: var(--pay-muted);
-  font-size: 11px;
+  font-size: 10px;
 }
 .payment-plan-status {
   max-width: 40%;
@@ -219,7 +219,7 @@
   border-radius: 50px;
   background: var(--pay-wash);
   color: var(--pay-accent);
-  font-size: 12px;
+  font-size: 11px;
   text-transform: capitalize;
   overflow-wrap: anywhere;
 }
@@ -236,7 +236,7 @@
 .payment-plan-figures dd {
   margin-top: 2px;
   color: var(--pay-ink);
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 630;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
@@ -246,7 +246,7 @@
   gap: 6px;
   padding-top: 8px;
   color: var(--pay-muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 .payment-plan-progress progress {
   width: 100%;
@@ -262,7 +262,7 @@
 .payment-plan-progress progress::-moz-progress-bar { background: var(--pay-accent); border-radius: 10px; }
 .payment-instalment-note, .payment-plan-state {
   color: var(--pay-muted);
-  font-size: 13px;
+  font-size: 11.5px;
 }
 .payment-instalment-note { margin-top: 12px; }
 .payment-plan-state {
@@ -297,7 +297,7 @@
   gap: 5px;
   min-width: 0;
   color: var(--pay-muted);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 530;
 }
 .payment-money-input {
@@ -326,7 +326,7 @@
 .payment-money-input:focus-within { outline: 2px solid var(--pay-accent); outline-offset: 2px; }
 .payment-plan-form .payment-money-input input[type="number"]:focus-visible { outline: 0; }
 .dark .payment-form-inputs label input[type="date"] { color-scheme: dark; }
-.payment-form-note { color: var(--pay-accent); font-size: 12px; }
+.payment-form-note { color: var(--pay-accent); font-size: 11px; }
 .payment-plan-estimate {
   padding: 13px;
   border: 1px solid var(--pay-rule);
@@ -344,7 +344,7 @@
 @media (max-width: 682px) {
   .payments-overview { grid-template-columns: minmax(0, 1fr); }
   .payment-balance { border-radius: 21px; }
-  .payment-amount { font-size: clamp(31px, 10vw, 50px); }
+  .payment-amount { font-size: clamp(28px, 9vw, 45px); }
   .payment-account dl { margin-top: 7px; }
 }
 @media (max-width: 560px) {
@@ -353,6 +353,6 @@
   .payment-arrangements-header { flex-wrap: wrap; align-items: flex-start; }
   .payment-form-grid { grid-template-columns: minmax(0, 1fr); }
   .payment-plan-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .payment-plan-figures dt { font-size: 12px; }
-  .payment-plan-figures dd { font-size: 14px; }
+  .payment-plan-figures dt { font-size: 11px; }
+  .payment-plan-figures dd { font-size: 12.5px; }
 }

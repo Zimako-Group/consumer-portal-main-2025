@@ -11,7 +11,7 @@ export default function QuerySection() {
       {/* Decorative Elements */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-brand-100/40 via-transparent to-transparent" />
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16">
         <div className="relative">
           <div className="lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center">
             {/* Image Side - Desktop Only */}

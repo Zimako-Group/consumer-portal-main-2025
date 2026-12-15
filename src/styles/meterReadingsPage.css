@@ -22,7 +22,7 @@
 }
 .consumer-portal[data-view="readings"] .portal-header h1 {
   color: var(--meter-text);
-  font-size: clamp(34px, 4.2vw, 53px);
+  font-size: clamp(30.5px, 3.78vw, 47.5px);
   letter-spacing: -.061em;
 }
 .consumer-portal[data-view="readings"] .portal-menu button[aria-current] {
@@ -45,7 +45,7 @@
   box-shadow: 0 4px 13px #192d2110;
 }
 .meter-panel h2, .meter-dialog h2 {
-  font-size: clamp(19px, 2.2vw, 26px);
+  font-size: clamp(17px, 1.98vw, 23.5px);
   line-height: 1.14;
   font-weight: 680;
   letter-spacing: -.043em;
@@ -79,7 +79,7 @@
   align-items: center;
   gap: 8px;
   color: #d5e6d8;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 590;
 }
 .meter-device svg { color: #d6ee91; }
@@ -90,7 +90,7 @@
 }
 .meter-latest-content h2, .meter-latest-content p {
   color: #d5e5d6;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 520;
 }
 .meter-readout {
@@ -101,13 +101,13 @@
   margin: 7px 0 6px;
 }
 .meter-readout strong {
-  font: 660 clamp(30px, 3.9vw, 56px) / 1.07 ui-monospace, 'Courier New', monospace;
+  font: 660 clamp(27px, 3.51vw, 50.5px) / 1.07 ui-monospace, 'Courier New', monospace;
   letter-spacing: -.09em;
   color: #e7f6ad;
   overflow-wrap: anywhere;
 }
-.meter-readout > span { color: #dceaa8; font-size: 15px; font-weight: 650; }
-.meter-latest-content .meter-no-data { margin-top: 8px; font-size: 20px; color: #edf5df; }
+.meter-readout > span { color: #dceaa8; font-size: 13.5px; font-weight: 650; }
+.meter-latest-content .meter-no-data { margin-top: 8px; font-size: 18px; color: #edf5df; }
 .meter-primary, .meter-secondary, .meter-icon-button {
   display: inline-flex;
   align-items: center;
@@ -117,7 +117,7 @@
   padding: 7px 12px;
   border: 1px solid transparent;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 640;
 }
 .meter-primary { color: #233124; background: #d8ed91; border-color: #d8ed91; }
@@ -148,7 +148,7 @@
 }
 .meter-usage-header > span, .meter-history-header p {
   color: var(--meter-muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 .meter-usage-selection {
   display: flex;
@@ -159,12 +159,12 @@
 }
 .meter-usage-selection strong {
   color: var(--meter-accent);
-  font-size: clamp(19px, 2.35vw, 31px);
+  font-size: clamp(17px, 2.12vw, 28px);
   line-height: 1.12;
   letter-spacing: -.035em;
   font-variant-numeric: tabular-nums;
 }
-.meter-usage-selection > span { color: var(--meter-muted); font-size: 12px; }
+.meter-usage-selection > span { color: var(--meter-muted); font-size: 11px; }
 .meter-bars {
   display: grid;
   grid-auto-flow: column;
@@ -230,27 +230,27 @@
   outline: 0;
   color: var(--meter-text);
   background: transparent;
-  font-size: 13px;
+  font-size: 11.5px;
 }
-.meter-state { padding: 21px; color: var(--meter-muted); font-size: 13px; }
+.meter-state { padding: 21px; color: var(--meter-muted); font-size: 11.5px; }
 .meter-usage .meter-state { padding-inline: 0; }
 .meter-table { width: 100%; }
 .meter-table :is(th, td) {
   padding: 9px 12px;
   border-bottom: 1px solid var(--meter-line);
-  font-size: 13px;
+  font-size: 11.5px;
   text-align: left;
   font-variant-numeric: tabular-nums;
 }
-.meter-table th { color: var(--meter-muted); background: var(--meter-wash); font-size: 12px; font-weight: 650; }
+.meter-table th { color: var(--meter-muted); background: var(--meter-wash); font-size: 11px; font-weight: 650; }
 .meter-table :is(th, td):first-child { padding-left: clamp(13px, 2.15vw, 28px); }
 .meter-table :is(th, td):last-child { padding-right: clamp(13px, 2.15vw, 28px); width: 1%; }
 .meter-table strong { font-weight: 650; overflow-wrap: anywhere; }
-.meter-table small { display: block; margin-top: 2px; color: var(--meter-muted); font-size: 11px; }
+.meter-table small { display: block; margin-top: 2px; color: var(--meter-muted); font-size: 10px; }
 .meter-table .meter-mobile-used { display: none; }
 .meter-history-footer, .meter-history-status { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding-block: 12px; }
-.meter-history-status { color: var(--meter-muted); font-size: 13px; }
-.meter-pagination { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 12px; color: var(--meter-muted); }
+.meter-history-status { color: var(--meter-muted); font-size: 11.5px; }
+.meter-pagination { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 11px; color: var(--meter-muted); }
 .meter-dialog {
   width: min(555px, 92vw);
   max-height: 90dvh;
@@ -264,11 +264,11 @@
 .meter-dialog::backdrop { background: #12261fb0; backdrop-filter: blur(3px); }
 .meter-dialog-inner { padding: clamp(15px, 3vw, 28px); }
 .meter-dialog-header { align-items: flex-start; margin-bottom: 16px; }
-.meter-dialog-header p, .meter-submit-details dt, .meter-camera p { color: var(--meter-muted); font-size: 12px; margin-top: 2px; }
+.meter-dialog-header p, .meter-submit-details dt, .meter-camera p { color: var(--meter-muted); font-size: 11px; margin-top: 2px; }
 .meter-submit-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 13px; }
 .meter-submit-details > div { padding: 8px 10px; border-radius: 8px; background: var(--meter-wash); }
-.meter-submit-details dd { font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
-.meter-submit-value { display: grid; gap: 5px; font-size: 13px; font-weight: 650; }
+.meter-submit-details dd { font-size: 12.5px; font-weight: 650; overflow-wrap: anywhere; }
+.meter-submit-value { display: grid; gap: 5px; font-size: 11.5px; font-weight: 650; }
 .meter-submit-value > span {
   display: flex;
   align-items: center;
@@ -295,15 +295,15 @@
 }
 .meter-camera-prompt, .meter-camera-actions, .meter-dialog-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .meter-camera-prompt > div { flex: 1 1 150px; }
-.meter-camera-prompt strong { font-size: 13px; font-weight: 650; }
+.meter-camera-prompt strong { font-size: 11.5px; font-weight: 650; }
 .meter-camera :is(video, img), .meter-photo-dialog img { width: 100%; max-height: 52dvh; object-fit: contain; border-radius: 8px; background: #132a23; }
 .meter-camera-actions { margin-top: 8px; }
-.meter-dialog-message { margin-top: 9px; color: var(--meter-accent); font-size: 13px; }
+.meter-dialog-message { margin-top: 9px; color: var(--meter-accent); font-size: 11.5px; }
 .meter-dialog-footer { justify-content: flex-end; margin-top: 15px; }
 
 @media (max-width: 670px) {
   .meter-overview { grid-template-columns: minmax(0, 1fr); }
-  .meter-readout strong { font-size: clamp(33px, 9vw, 52px); }
+  .meter-readout strong { font-size: clamp(29.5px, 8.1vw, 47px); }
 }
 @container (max-width: 515px) {
   .meter-table :is(th, td):nth-child(2), .meter-table :is(th, td):nth-child(4) { display: none; }
