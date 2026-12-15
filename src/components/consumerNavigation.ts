@@ -34,7 +34,7 @@ export const actions = [
   { id: 'submit', label: 'Submit reading', icon: Gauge, color: 'azure' },
   { id: 'arrangement', label: 'Payment plan', icon: CalendarDays, color: 'violet' },
   { id: 'query', label: 'Log a query', icon: MessageSquare, color: 'teal' },
-  { id: 'indigent', label: 'Apply for relief', icon: HandHeart, color: 'amber' },
+  { id: 'indigent', label: 'Apply for indigent', icon: HandHeart, color: 'amber' },
 ] as const;
 
 export const dock = [

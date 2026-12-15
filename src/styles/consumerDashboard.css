@@ -294,6 +294,4 @@ body:has(.portal-dialog[open]) { overflow: hidden; }
 @media (min-width: 931px) and (min-height: 700px) {
   .portal-content { min-height: 100svh; display: flex; flex-direction: column; }
   .portal-home { flex: 1; display: flex; flex-direction: column; }
-  .portal-home > .portal-overview { flex: 1; grid-template-rows: auto auto minmax(0, 1fr); }
-  .portal-balance { min-height: clamp(220px, 27svh, 330px); }
 }

@@ -347,12 +347,12 @@
 @keyframes cc-ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
 .cc-hero-amount {
   margin-top: clamp(6px, .8vw, 12px);
-  font-size: clamp(27px, 6.84cqi, 72px); font-weight: 680; line-height: 1.02; letter-spacing: -.055em;
+  font-size: clamp(24px, 5.2cqi, 52px); font-weight: 680; line-height: 1.02; letter-spacing: -.05em;
   font-variant-numeric: tabular-nums; white-space: nowrap;
   background: linear-gradient(180deg, #ffffff 30%, #c9d3f2 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.cc-hero-amount small { font-size: .5em; margin-right: .14em; vertical-align: .5em; background: linear-gradient(160deg, #f6dc9c, #d4a44d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cc-hero-amount small { font-size: 1em; margin-right: .18em; background: linear-gradient(160deg, #f6dc9c, #d4a44d); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cc-hero-amount em { font-style: normal; font-size: .42em; opacity: .55; letter-spacing: -.02em; }
 .cc-hero-amount.is-loading { opacity: .35; }
 .cc-hero-sub { margin-top: 8px; font-size: 12px; color: #b8c1da; }
@@ -592,7 +592,7 @@
   .cc-legend li { padding: 3px 0; border-top: 0; }
   .cc-comms-total strong { font-size: 23.5px; }
   .cc-channels .cc-event-icon { width: 26px; height: 26px; }
-  .cc-hero-amount { font-size: clamp(27px, 6.3cqi, 57.5px); }
+  .cc-hero-amount { font-size: clamp(22px, 4.8cqi, 44px); }
   .cc-hero-stats { margin-top: 10px; }
   .cc-hero-actions { margin-top: 12px; }
 }

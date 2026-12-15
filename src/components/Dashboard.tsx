@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
-import { format, lastDayOfMonth } from 'date-fns';
-import { CalendarDays, ChevronRight, Copy, CreditCard, Eye, EyeOff, FileText, RefreshCw } from 'lucide-react';
-import toast from 'react-hot-toast';
+import { format } from 'date-fns';
 import { getGreeting, getSASTHour } from '../utils/timeUtils';
-import { currency, paymentDate } from '../utils/portalFormat';
+import { currency, paymentDate, portalDate } from '../utils/portalFormat';
 import { db } from '../firebaseConfig';
-import Sidebar, { DashboardHeader, QuickActions } from './Sidebar';
+import Sidebar, { DashboardHeader } from './Sidebar';
+import ConsumerOverview, { type OverviewCustomer } from './consumer/ConsumerOverview';
 import { resolvePage, type Navigate } from './consumerNavigation';
 import Settings from './Settings';
 import UserAccount from './UserAccount';
@@ -15,7 +14,6 @@ import MeterReadings from './MeterReadings';
 import QueryForm from './QueryForm';
 import Payment from './Payment';
 import Statement from './Statement';
-import UserActivity from './UserActivity';
 import ActivityPage from '../pages/ActivityPage';
 import IndigentApplication from './IndigentApplication';
 import DashboardHelp from './DashboardHelp';
@@ -24,6 +22,7 @@ import SessionManager from '../utils/sessionManager';
 import { trackUserActivity } from '../utils/activityTracker';
 import type { CommunicationPreferences } from '../types';
 import '../styles/consumerDashboard.css';
+import '../styles/consumerOverview.css';
 
 interface DashboardProps {
   onLogout: () => void;
@@ -32,107 +31,12 @@ interface DashboardProps {
   accountNumber: string;
 }
 
-interface Customer {
-  holder: string;
-  contactNumber: string;
-  accountStatus: string;
-  accountType: string;
-  balance: number | null;
-  payment: number | null;
-  paidOn: string;
-}
+type Customer = OverviewCustomer;
 
 function amount(value: unknown) {
   if (typeof value !== 'number' && typeof value !== 'string') return null;
   const raw = String(value).trim();
   return raw && Number.isFinite(Number(raw)) ? Number(raw) : null;
-}
-
-function Overview({ customer, accountNumber, navigate, retry, updatedAt, now }: {
-  customer: Customer | null;
-  accountNumber: string;
-  navigate: Navigate;
-  retry: () => void;
-  updatedAt: Date | null;
-  now: Date;
-}) {
-  const [hidden, setHidden] = useState(() => sessionStorage.getItem('hideAmounts') === 'true');
-  const money = (value: number | null) => hidden ? '••••••' : currency(value);
-  const status = customer?.accountStatus;
-  const copyAccount = async () => {
-    try {
-      await navigator.clipboard.writeText(accountNumber);
-      toast.success('Account number copied');
-    } catch {
-      toast.error('Could not copy. Select the account number to copy it manually.');
-    }
-  };
-  return (
-    <div className="portal-overview">
-      <section className="portal-balance" aria-label="Account balance">
-        <div className="flex items-center gap-2">
-          <h2>Current balance</h2>
-          {customer && (
-            <button aria-label={hidden ? 'Show amounts' : 'Hide amounts'}
-              className="portal-privacy" onClick={() => {
-                sessionStorage.setItem('hideAmounts', String(!hidden));
-                setHidden(!hidden);
-              }}>
-              {hidden ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
-          )}
-        </div>
-        {customer ? (
-          <>
-            <div className="portal-amount">{money(customer.balance)}</div>
-            <p><CalendarDays size={16} /> Due {format(lastDayOfMonth(now), 'd MMMM yyyy')}</p>
-            <div className="portal-balance-buttons">
-              <button onClick={() => navigate('payment')}><CreditCard size={17} />Pay now</button>
-              <button onClick={() => navigate('statements')}><FileText size={17} />View statement</button>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="portal-unavailable">Balance unavailable</div>
-            <p>{accountNumber ? 'We couldn’t load your account details.' : 'No municipal account is linked.'}</p>
-            <div className="portal-balance-buttons">
-              {accountNumber && <button onClick={retry}><RefreshCw size={16} />Retry</button>}
-              <button onClick={() => navigate('help')}>Get help</button>
-            </div>
-          </>
-        )}
-      </section>
-      <QuickActions navigate={navigate} />
-      <div className="portal-lower">
-        <section className="portal-panel portal-box">
-          <div className="portal-heading-row">
-            <h2 className="portal-heading">Recent activity</h2>
-            <button className="portal-link" onClick={() => navigate('activities')}>View all <ChevronRight size={15} /></button>
-          </div>
-          <UserActivity
-            externalActivities={updatedAt ? [{ id: 'preferences', type: 'preferences', date: updatedAt }] : undefined} />
-        </section>
-        <section className="portal-panel portal-box">
-          <div className="portal-heading-row">
-            <h2 className="portal-heading">Account summary</h2>
-            <button className="portal-link" aria-label="View account details" onClick={() => navigate('account')}><ChevronRight size={19} /></button>
-          </div>
-          <dl className="portal-summary">
-            <div><dt>Account number</dt>
-              <dd>{accountNumber || 'Not linked'}
-                {accountNumber && <button aria-label="Copy account number" onClick={copyAccount}><Copy size={15} /></button>}
-              </dd>
-            </div>
-            <div><dt>Account status</dt><dd>{status ? (
-              <span className={status.toLowerCase() === 'active' ? 'portal-active' : 'capitalize'}>{status.toLowerCase()}</span>
-            ) : 'Unavailable'}</dd></div>
-            <div><dt>Last payment</dt><dd>{customer ? money(customer.payment) : 'Unavailable'}</dd></div>
-            <div><dt>Payment date</dt><dd>{customer?.paidOn || 'Unavailable'}</dd></div>
-          </dl>
-        </section>
-      </div>
-    </div>
-  );
 }
 
 const emptyPreferences: CommunicationPreferences = {
@@ -198,6 +102,7 @@ export default function Dashboard({ onLogout, userEmail, userName, accountNumber
           balance: amount(data.outstandingTotalBalance),
           payment: amount(data.lastPaymentAmount),
           paidOn: paymentDate(data.lastPaymentDate),
+          paidDate: portalDate(data.lastPaymentDate),
         });
         setPreferences({
           ...emptyPreferences,
@@ -244,7 +149,7 @@ export default function Dashboard({ onLogout, userEmail, userName, accountNumber
   function content() {
     switch (current) {
       case 'dashboard':
-        return <Overview customer={customer} accountNumber={account} navigate={navigate}
+        return <ConsumerOverview customer={customer} accountNumber={account} preferences={preferences} navigate={navigate}
           retry={() => setAttempt(attempt + 1)} updatedAt={updatedAt} now={now} />;
       case 'account':
         return <UserAccount userName={name} userEmail={userEmail} accountNumber={account}
